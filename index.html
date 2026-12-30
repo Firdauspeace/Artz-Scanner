@@ -1,0 +1,3158 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Artz Scanner — Penjejak Resit Pintar & Segerak Google</title>
+  <meta name="theme-color" content="#059669" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Artz Scanner" />
+  <link id="pwa-icon-link" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23059669'/%3E%3Cpath d='M34 30h60v68l-10-7-10 7-10-7-10 7-10-7-10 7V30z' fill='%23ffffff'/%3E%3Cpath d='M46 50h36M46 64h36M46 78h22' stroke='%23059669' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23059669'/%3E%3Cpath d='M34 30h60v68l-10-7-10 7-10-7-10 7-10-7-10 7V30z' fill='%23ffffff'/%3E%3Cpath d='M46 50h36M46 64h36M46 78h22' stroke='%23059669' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <!-- MODAL: ADD TO HOME SCREEN (ANDROID PWA) -->
+  <div id="install-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/55 backdrop-blur-xs">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-md p-5">
+      <div class="flex items-center justify-between mb-3 pb-3 border-b border-slate-100">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center">
+            <i data-lucide="smartphone" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-bold text-slate-900">Pasang Artz Scanner</h3>
+            <p class="text-[11px] text-slate-500">Web App untuk Telefon &amp; PC</p>
+          </div>
+        </div>
+        <button id="close-install-modal" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div id="pwa-native-install-box" class="hidden mb-4 p-3.5 rounded-xl bg-emerald-50 border border-emerald-200">
+        <p class="text-xs font-semibold text-emerald-900 mb-2">Peranti anda menyokong pemasangan terus 1-klik!</p>
+        <button id="trigger-native-install" type="button"
+          class="w-full py-2.5 px-4 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white transition">
+          Pasang Artz Scanner Sekarang
+        </button>
+      </div>
+
+      <!-- Device Tabs: Fon vs PC -->
+      <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-slate-100 border border-slate-200 mb-3.5">
+        <button id="guide-tab-phone" type="button" data-guide-tab="phone"
+          class="install-guide-tab py-1.5 px-3 rounded-lg text-xs font-bold bg-white text-emerald-700 shadow-sm transition">
+          Telefon (Android / iOS)
+        </button>
+        <button id="guide-tab-pc" type="button" data-guide-tab="pc"
+          class="install-guide-tab py-1.5 px-3 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition">
+          PC / Laptop
+        </button>
+      </div>
+
+      <div id="guide-panel-phone" class="space-y-3 text-xs text-slate-600">
+        <p class="font-semibold text-slate-800">Cara tambah ke Home Screen Telefon:</p>
+        <ol class="space-y-2 list-decimal list-inside bg-slate-50 p-3.5 rounded-xl border border-slate-200/80">
+          <li><strong>Android (Chrome):</strong> Buka web app ini di Chrome, tekan ikon <strong>3 titik (⋮)</strong> di atas kanan &rarr; pilih <strong>"Add to Home screen"</strong> atau <strong>"Install app"</strong>.</li>
+          <li><strong>iPhone (Safari):</strong> Tekan ikon <strong>Share (↑)</strong> di bawah &rarr; pilih <strong>"Add to Home Screen"</strong> &rarr; tekan <strong>Add</strong>.</li>
+        </ol>
+        <p class="text-[11px] text-slate-500">Ikon <strong>Artz Scanner</strong> akan muncul di skrin utama telefon dengan paparan skrin penuh.</p>
+      </div>
+
+      <div id="guide-panel-pc" class="hidden space-y-3 text-xs text-slate-600">
+        <p class="font-semibold text-slate-800">Cara pasang sebagai App di PC / Laptop:</p>
+        <ol class="space-y-2 list-decimal list-inside bg-slate-50 p-3.5 rounded-xl border border-slate-200/80">
+          <li><strong>Google Chrome / Edge:</strong> Klik ikon <strong>Install (⊕)</strong> di hujung kanan bar alamat, atau buka menu <strong>⋮ &rarr; Save and share &rarr; Install page as app</strong>.</li>
+          <li>Klik <strong>Install</strong> supaya <strong>Artz Scanner</strong> mempunyai ikon pintasan terus di Desktop &amp; Start Menu PC anda.</li>
+        </ol>
+        <p class="text-[11px] text-slate-500">Sesuai untuk skrin besar PC bagi menyemak laporan mingguan, bulanan, tahunan &amp; eksport Excel.</p>
+      </div>
+
+      <div class="flex justify-end mt-4">
+        <button id="done-install-modal" type="button" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-white hover:bg-slate-800">Faham</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: NOTIFIKASI & PERINGATAN -->
+  <div id="noti-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/55 backdrop-blur-xs">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-md max-h-[88vh] flex flex-col overflow-hidden">
+      <div class="flex items-center justify-between p-5 pb-3 border-b border-slate-100">
+        <div class="flex items-center gap-2">
+          <i data-lucide="bell-ring" class="w-5 h-5 text-emerald-600"></i>
+          <h3 class="text-base font-bold text-slate-900">Notifikasi Artz Scanner</h3>
+        </div>
+        <button id="close-noti-modal" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="p-5 space-y-4 overflow-y-auto">
+        <!-- Permission Status -->
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-between gap-3">
+          <div>
+            <p class="text-xs font-bold text-slate-800">Notifikasi Peranti / Android</p>
+            <p id="noti-perm-status" class="text-[11px] text-slate-500 mt-0.5">Status: Semak kebenaran...</p>
+          </div>
+          <button id="enable-noti-perm-btn" type="button"
+            class="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white shrink-0 transition">
+            Aktifkan
+          </button>
+        </div>
+
+        <!-- Settings Toggles -->
+        <div class="space-y-3">
+          <label class="flex items-center justify-between gap-3 p-3 rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-50">
+            <div>
+              <span class="block text-xs font-bold text-slate-800">Peringatan Add Home Screen (Fon &amp; PC)</span>
+              <span class="block text-[11px] text-slate-500">Ingatkan untuk pasang Artz Scanner ke skrin utama peranti.</span>
+            </div>
+            <input id="noti-toggle-a2hs" type="checkbox" checked class="w-4 h-4 accent-emerald-600 rounded" />
+          </label>
+
+          <label class="flex items-center justify-between gap-3 p-3 rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-50">
+            <div>
+              <span class="block text-xs font-bold text-slate-800">Noti Simpan &amp; Segerak Resit</span>
+              <span class="block text-[11px] text-slate-500">Hantar notifikasi setiap kali resit baharu direkodkan.</span>
+            </div>
+            <input id="noti-toggle-save" type="checkbox" checked class="w-4 h-4 accent-emerald-600 rounded" />
+          </label>
+
+          <div class="p-3 rounded-xl border border-slate-200 space-y-2.5">
+            <label class="flex items-center justify-between gap-3 cursor-pointer">
+              <div>
+                <span class="block text-xs font-bold text-slate-800">Peringatan Harian Imbas Resit</span>
+                <span class="block text-[11px] text-slate-500">Ingatkan anda untuk simpan resit harian.</span>
+              </div>
+              <input id="noti-toggle-daily" type="checkbox" checked class="w-4 h-4 accent-emerald-600 rounded" />
+            </label>
+            <div class="flex items-center justify-between pt-1 border-t border-slate-100">
+              <span class="text-xs font-medium text-slate-600">Masa Peringatan</span>
+              <input id="noti-daily-time" type="time" value="20:00"
+                class="px-2.5 py-1 text-xs font-semibold rounded-lg border border-slate-300 bg-white focus:border-emerald-500 outline-none" />
+            </div>
+          </div>
+        </div>
+
+        <button id="test-noti-btn" type="button"
+          class="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white transition">
+          <i data-lucide="send" class="w-3.5 h-3.5"></i>
+          <span>Uji Notifikasi Sekarang</span>
+        </button>
+
+        <!-- Notification Log -->
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Log Notifikasi</span>
+            <button id="clear-noti-btn" type="button" class="text-[11px] font-semibold text-emerald-700 hover:underline">Tandakan Dibaca</button>
+          </div>
+          <div id="noti-log-list" class="space-y-2 max-h-44 overflow-y-auto"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            brand: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    .scan-laser {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, #10b981, #34d399, #10b981, transparent);
+      box-shadow: 0 0 14px 3px rgba(16, 185, 129, 0.75);
+      animation: scanMove 1.4s ease-in-out infinite;
+    }
+    @keyframes scanMove {
+      0% { top: 4%; opacity: 0.9; }
+      50% { top: 92%; opacity: 1; }
+      100% { top: 4%; opacity: 0.9; }
+    }
+    .compare-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 9999px;
+      background: #059669;
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.28);
+      cursor: ew-resize;
+    }
+    .compare-slider::-moz-range-thumb {
+      width: 24px;
+      height: 24px;
+      border-radius: 9999px;
+      background: #059669;
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.28);
+      cursor: ew-resize;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .progress-bar-fill {
+      transition: width 700ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes progressStripes {
+      0% { background-position: 0 0; }
+      100% { background-position: 28px 0; }
+    }
+    .progress-striped {
+      background-image: linear-gradient(
+        45deg,
+        rgba(255,255,255,0.22) 25%,
+        transparent 25%,
+        transparent 50%,
+        rgba(255,255,255,0.22) 50%,
+        rgba(255,255,255,0.22) 75%,
+        transparent 75%,
+        transparent
+      );
+      background-size: 28px 28px;
+      animation: progressStripes 0.8s linear infinite;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-emerald-100 selection:text-emerald-900">
+
+  <!-- Global Animated Progress Overlay Bar -->
+  <div id="global-progress-wrap" class="hidden fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur border-b border-emerald-200 shadow-md px-4 py-2.5">
+    <div class="max-w-3xl mx-auto">
+      <div class="flex items-center justify-between text-xs font-semibold text-slate-700 mb-1.5">
+        <span id="global-progress-label" class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+          <span>Memproses...</span>
+        </span>
+        <span id="global-progress-pct" class="font-bold text-emerald-700">0%</span>
+      </div>
+      <div class="w-full h-2 rounded-full bg-slate-200 overflow-hidden">
+        <div id="global-progress-bar" class="h-full bg-gradient-to-r from-emerald-500 via-teal-500 to-blue-500 progress-striped transition-all duration-200 rounded-full" style="width: 0%;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Add to Home Screen Reminder Banner (Fon & PC) -->
+  <div id="a2hs-reminder-banner" class="hidden fixed bottom-4 left-4 right-4 sm:left-auto sm:right-5 sm:max-w-sm z-40 bg-white rounded-2xl shadow-2xl border border-emerald-200 p-4 transition-all duration-300">
+    <div class="flex items-start gap-3">
+      <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+        <i data-lucide="smartphone" class="w-5 h-5"></i>
+      </div>
+      <div class="flex-1 min-w-0">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-extrabold text-slate-900">Pasang Artz Scanner</span>
+          <button id="dismiss-a2hs-banner" type="button" aria-label="Tutup peringatan" class="p-1 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100">
+            <i data-lucide="x" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+        <p class="text-[11px] text-slate-600 mt-0.5 leading-relaxed">Tambah <strong>Artz Scanner</strong> ke <strong>Home Screen Fon</strong> atau <strong>Desktop PC</strong> untuk buka terus seperti aplikasi asli.</p>
+        <div class="flex items-center gap-2 mt-3">
+          <button id="a2hs-banner-install" type="button"
+            class="flex-1 py-1.5 px-3 rounded-lg text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white transition">
+            Add Home Screen
+          </button>
+          <button id="a2hs-banner-later" type="button"
+            class="py-1.5 px-3 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-600 transition">
+            Ingatkan Nanti
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full px-4 sm:px-0 pointer-events-none"></div>
+
+  <!-- LOGIN VIEW -->
+  <section id="login-view" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-slate-50 via-emerald-50/40 to-blue-50/50">
+    <div class="w-full max-w-md bg-white rounded-2xl shadow-xl shadow-slate-200/70 border border-slate-200/80 overflow-hidden">
+      <div class="p-7 sm:p-8">
+        <div class="flex items-center gap-3 mb-6">
+          <div class="w-11 h-11 rounded-xl bg-emerald-600 text-white flex items-center justify-center shadow-md shadow-emerald-600/25">
+            <i data-lucide="receipt" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <h1 class="text-xl font-extrabold tracking-tight text-slate-900">Artz Scanner</h1>
+            <p class="text-xs font-medium text-slate-500">Penjejak Resit Pintar &amp; Segerak Google</p>
+          </div>
+        </div>
+
+        <h2 class="text-2xl font-bold text-slate-900 mb-1.5">Log Masuk Akaun Gmail</h2>
+        <p class="text-sm text-slate-500 mb-6">Hubungkan akaun Gmail anda untuk susun folder resit, imbas resit pudar dengan AI, dan simpan ke Excel atau Google Sheets.</p>
+
+        <form id="login-form" class="space-y-4">
+          <div>
+            <label for="login-email" class="block text-xs font-semibold text-slate-700 uppercase tracking-wide mb-1.5">Alamat Gmail</label>
+            <div class="relative">
+              <i data-lucide="mail" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+              <input id="login-email" type="email" required value="firdaus.resit@gmail.com" placeholder="namaanda@gmail.com"
+                class="w-full pl-10 pr-4 py-2.5 text-sm rounded-xl border border-slate-300 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none transition" />
+            </div>
+          </div>
+
+          <div>
+            <label for="login-name" class="block text-xs font-semibold text-slate-700 uppercase tracking-wide mb-1.5">Nama Paparan</label>
+            <div class="relative">
+              <i data-lucide="user" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+              <input id="login-name" type="text" required value="Firdaus" placeholder="Nama anda"
+                class="w-full pl-10 pr-4 py-2.5 text-sm rounded-xl border border-slate-300 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none transition" />
+            </div>
+          </div>
+
+          <button type="submit"
+            class="w-full flex items-center justify-center gap-2.5 bg-slate-900 hover:bg-slate-800 text-white font-semibold py-3 px-4 rounded-xl shadow-sm transition active:scale-[0.99]">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#4285F4" d="M23.745 12.27c0-.79-.07-1.54-.19-2.27h-11.3v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+              <path fill="#34A853" d="M12.255 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96h-3.98v3.09C3.515 21.3 7.565 24 12.255 24z"/>
+              <path fill="#FBBC05" d="M5.525 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62h-3.98a11.86 11.86 0 000 10.76l3.98-3.09z"/>
+              <path fill="#EA4335" d="M12.255 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C18.205 1.19 15.495 0 12.255 0c-4.69 0-8.74 2.7-10.71 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+            </svg>
+            <span>Teruskan dengan Google</span>
+          </button>
+        </form>
+
+        <div class="mt-6 pt-5 border-t border-slate-100 grid grid-cols-3 gap-2 text-center">
+          <div class="p-2 rounded-lg bg-slate-50">
+            <i data-lucide="folder-plus" class="w-4 h-4 text-emerald-600 mx-auto mb-1"></i>
+            <p class="text-[11px] font-medium text-slate-600">Folder Resit</p>
+          </div>
+          <div class="p-2 rounded-lg bg-slate-50">
+            <i data-lucide="sparkles" class="w-4 h-4 text-blue-600 mx-auto mb-1"></i>
+            <p class="text-[11px] font-medium text-slate-600">AI Enhance Pudar</p>
+          </div>
+          <div class="p-2 rounded-lg bg-slate-50">
+            <i data-lucide="file-spreadsheet" class="w-4 h-4 text-emerald-600 mx-auto mb-1"></i>
+            <p class="text-[11px] font-medium text-slate-600">Excel &amp; Sheet</p>
+          </div>
+        </div>
+      </div>
+      <div class="bg-slate-50 px-7 py-3.5 border-t border-slate-200/70 text-[11px] text-slate-500 flex items-center gap-2">
+        <i data-lucide="shield-check" class="w-4 h-4 text-emerald-600 shrink-0"></i>
+        <span>Mod ruang kerja setempat: data disimpan dalam pelayar anda dan sedia dieksport ke Excel &amp; Google Sheets.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN APP SHELL -->
+  <div id="app-view" class="hidden min-h-screen flex flex-col">
+    <!-- Top Header -->
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+      <div class="max-w-7xl mx-auto px-2.5 sm:px-5 h-16 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0 flex-1">
+          <button id="mobile-menu-btn" type="button" aria-label="Buka menu folder"
+            class="lg:hidden p-1.5 rounded-lg text-slate-600 hover:bg-slate-100 shrink-0">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+          <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+            <i data-lucide="receipt" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5">
+              <span class="font-extrabold text-slate-900 tracking-tight text-sm sm:text-lg truncate">Artz Scanner</span>
+              <span class="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                Google Sync
+              </span>
+            </div>
+            <p id="live-clock" class="text-[10px] sm:text-[11px] text-slate-500 truncate">Rabu, 30 Dis 2026 • 09:54</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <button id="install-pwa-btn" type="button" title="Tambah ke Skrin Utama Android"
+            class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200 transition">
+            <i data-lucide="smartphone" class="w-3.5 h-3.5"></i>
+            <span class="hidden md:inline">Add Home Screen</span>
+          </button>
+
+          <button id="noti-btn" type="button" title="Notifikasi & Peringatan"
+            class="relative p-2 rounded-lg text-slate-600 hover:bg-slate-100 border border-slate-200 transition shrink-0">
+            <i data-lucide="bell" class="w-4 h-4"></i>
+            <span id="noti-badge" class="hidden absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-rose-600 text-white text-[10px] font-bold flex items-center justify-center">0</span>
+          </button>
+
+          <button id="header-sync-btn" type="button"
+            class="hidden lg:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-blue-50 text-blue-700 hover:bg-blue-100 border border-blue-200 transition">
+            <i data-lucide="refresh-cw" class="w-3.5 h-3.5" id="header-sync-icon"></i>
+            <span id="header-sync-label">Segerak Sheet</span>
+          </button>
+
+          <button id="quick-scan-header-btn" type="button"
+            class="inline-flex items-center gap-1 px-2.5 sm:px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition shrink-0">
+            <i data-lucide="scan-line" class="w-4 h-4"></i>
+            <span class="hidden sm:inline">Imbas Resit AI</span>
+            <span class="sm:hidden">Imbas</span>
+          </button>
+
+          <div class="relative">
+            <button id="account-btn" type="button"
+              class="flex items-center gap-2 pl-1.5 pr-2.5 py-1 rounded-full border border-slate-200 hover:bg-slate-50 transition">
+              <div id="user-avatar" class="w-7 h-7 rounded-full bg-slate-900 text-white text-xs font-bold flex items-center justify-center">F</div>
+              <span id="user-email-short" class="hidden sm:inline text-xs font-medium text-slate-700 max-w-[140px] truncate">firdaus.resit@gmail.com</span>
+              <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-400"></i>
+            </button>
+            <div id="account-dropdown" class="hidden absolute right-0 mt-2 w-64 bg-white rounded-xl shadow-lg border border-slate-200 p-3 z-40">
+              <p id="dropdown-name" class="text-sm font-bold text-slate-900">Firdaus</p>
+              <p id="dropdown-email" class="text-xs text-slate-500 truncate mb-2.5">firdaus.resit@gmail.com</p>
+              <div class="text-[11px] bg-slate-50 rounded-lg p-2 border border-slate-100 mb-2.5">
+                <p class="text-slate-500">Status Segerak Terakhir:</p>
+                <p id="last-sync-text" class="font-semibold text-emerald-700 mt-0.5">Baru disegerak</p>
+              </div>
+              <button id="logout-btn" type="button"
+                class="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold text-rose-600 hover:bg-rose-50 transition">
+                <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+                <span>Tukar Akaun / Log Keluar</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Body Layout -->
+    <div class="flex-1 max-w-7xl w-full mx-auto flex relative">
+      <!-- Mobile Drawer Backdrop -->
+      <div id="drawer-backdrop" class="hidden fixed inset-0 bg-slate-900/40 z-30 lg:hidden"></div>
+
+      <!-- Left Sidebar: Folders & Export -->
+      <aside id="sidebar"
+        class="fixed lg:static inset-y-0 left-0 z-40 w-72 bg-white lg:bg-transparent border-r border-slate-200 lg:border-r-0 transform -translate-x-full lg:translate-x-0 transition-transform duration-200 flex flex-col p-4 lg:py-6 lg:pr-5 lg:pl-4 overflow-y-auto">
+        <div class="flex items-center justify-between lg:hidden mb-4 pb-3 border-b border-slate-100">
+          <span class="font-bold text-slate-900">Folder Resit</span>
+          <button id="close-drawer-btn" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-3.5 mb-4">
+          <div class="flex items-center justify-between mb-2.5 px-1">
+            <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">Folder Saya</h2>
+            <button id="open-folder-modal-btn" type="button"
+              class="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 hover:text-emerald-800 bg-emerald-50 hover:bg-emerald-100 px-2 py-1 rounded-lg transition">
+              <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+              <span>Folder Baru</span>
+            </button>
+          </div>
+          <div id="folder-list" class="space-y-1"></div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-4 space-y-2.5">
+          <div class="flex items-center gap-2">
+            <i data-lucide="file-spreadsheet" class="w-4 h-4 text-emerald-600"></i>
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-600">Simpan ke Excel / Sheet</h3>
+          </div>
+          <p class="text-xs text-slate-500 leading-relaxed">Eksport folder aktif atau semua resit dengan kolum masa, hari, tarikh, bulan &amp; tahun.</p>
+          <button id="sidebar-export-xls" type="button"
+            class="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white transition">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+            <span>Muat Turun Excel (.xls)</span>
+          </button>
+          <button id="sidebar-export-csv" type="button"
+            class="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+            <i data-lucide="table" class="w-3.5 h-3.5"></i>
+            <span>Eksport CSV (Google Sheets)</span>
+          </button>
+          <button id="sidebar-install-pwa" type="button"
+            class="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 transition">
+            <i data-lucide="smartphone" class="w-3.5 h-3.5"></i>
+            <span>Add Home Screen (Fon &amp; PC)</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main Workspace -->
+      <main class="flex-1 min-w-0 p-3 sm:p-5 lg:py-6 lg:pr-5">
+        <!-- Navigation Tabs -->
+        <div class="flex items-center gap-1.5 bg-white p-1.5 rounded-2xl border border-slate-200/90 shadow-sm mb-5 overflow-x-auto no-scrollbar">
+          <button type="button" data-tab="receipts"
+            class="tab-btn flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition">
+            <i data-lucide="layout-list" class="w-4 h-4"></i>
+            <span>Senarai Resit</span>
+          </button>
+          <button type="button" data-tab="scanner"
+            class="tab-btn flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition">
+            <i data-lucide="scan-line" class="w-4 h-4"></i>
+            <span>Imbas &amp; AI Enhance</span>
+          </button>
+          <button type="button" data-tab="sheet"
+            class="tab-btn flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition">
+            <i data-lucide="sheet" class="w-4 h-4"></i>
+            <span>Google Sheet / Excel</span>
+          </button>
+          <button type="button" data-tab="analytics"
+            class="tab-btn flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition">
+            <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
+            <span>Analitik</span>
+          </button>
+        </div>
+
+        <!-- TAB 1: SENARAI RESIT -->
+        <div id="tab-receipts" class="space-y-5">
+          <!-- KPI Cards: Duit Keluar, Duit Masuk, Baki Bersih, Bilangan & AI -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+            <div class="bg-white rounded-2xl border border-slate-200/90 p-4 shadow-sm">
+              <div class="flex items-center justify-between">
+                <p class="text-xs font-medium text-slate-500">Duit Keluar</p>
+                <span class="w-6 h-6 rounded-lg bg-rose-50 text-rose-600 flex items-center justify-center"><i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i></span>
+              </div>
+              <p id="kpi-out" class="text-lg sm:text-2xl font-extrabold text-rose-600 mt-1">RM 0.00</p>
+              <div class="w-full h-1.5 bg-slate-100 rounded-full mt-2 overflow-hidden">
+                <div id="kpi-out-bar" class="h-full bg-rose-500 rounded-full progress-bar-fill" style="width: 0%;"></div>
+              </div>
+              <p id="kpi-folder-label" class="text-[10px] text-slate-500 font-medium mt-1 truncate">Semua Resit</p>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200/90 p-4 shadow-sm">
+              <div class="flex items-center justify-between">
+                <p class="text-xs font-medium text-slate-500">Duit Masuk</p>
+                <span class="w-6 h-6 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center"><i data-lucide="arrow-down-left" class="w-3.5 h-3.5"></i></span>
+              </div>
+              <p id="kpi-in" class="text-lg sm:text-2xl font-extrabold text-emerald-600 mt-1">RM 0.00</p>
+              <div class="w-full h-1.5 bg-slate-100 rounded-full mt-2 overflow-hidden">
+                <div id="kpi-in-bar" class="h-full bg-emerald-500 rounded-full progress-bar-fill" style="width: 0%;"></div>
+              </div>
+              <p class="text-[10px] text-slate-500 mt-1">Pendapatan / jualan</p>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200/90 p-4 shadow-sm">
+              <div class="flex items-center justify-between">
+                <p class="text-xs font-medium text-slate-500">Baki Bersih</p>
+                <span class="w-6 h-6 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center"><i data-lucide="wallet" class="w-3.5 h-3.5"></i></span>
+              </div>
+              <p id="kpi-total" class="text-lg sm:text-2xl font-extrabold text-slate-900 mt-1">RM 0.00</p>
+              <p class="text-[10px] text-slate-500 mt-2">Masuk tolak keluar</p>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200/90 p-4 shadow-sm">
+              <div class="flex items-center justify-between">
+                <p class="text-xs font-medium text-slate-500">Bilangan / AI</p>
+                <span class="w-6 h-6 rounded-lg bg-violet-50 text-violet-600 flex items-center justify-center"><i data-lucide="sparkles" class="w-3.5 h-3.5"></i></span>
+              </div>
+              <p class="text-lg sm:text-2xl font-extrabold text-slate-900 mt-1"><span id="kpi-count">0</span> <span class="text-xs font-semibold text-blue-600">(<span id="kpi-enhanced">0</span> AI)</span></p>
+              <p class="text-[10px] text-slate-500 mt-2">Purata: <span id="kpi-avg" class="font-semibold text-slate-700">RM 0.00</span></p>
+            </div>
+          </div>
+
+          <!-- Filter Bar -->
+          <div class="bg-white rounded-2xl border border-slate-200/90 p-4 shadow-sm">
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+              <div class="col-span-2 sm:col-span-3 lg:col-span-2 relative">
+                <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                <input id="filter-search" type="text" placeholder="Cari kedai, bank, catatan..."
+                  class="w-full pl-9 pr-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none" />
+              </div>
+              <select id="filter-flow" class="px-2.5 py-2 text-xs sm:text-sm rounded-xl border border-slate-200 bg-white focus:border-emerald-500 outline-none">
+                <option value="all">Masuk &amp; Keluar</option>
+                <option value="out">Duit Keluar</option>
+                <option value="in">Duit Masuk</option>
+              </select>
+              <select id="filter-bank" class="px-2.5 py-2 text-xs sm:text-sm rounded-xl border border-slate-200 bg-white focus:border-emerald-500 outline-none">
+                <option value="all">Semua Bank</option>
+              </select>
+              <select id="filter-year" class="px-2.5 py-2 text-xs sm:text-sm rounded-xl border border-slate-200 bg-white focus:border-emerald-500 outline-none">
+                <option value="all">Semua Tahun</option>
+              </select>
+              <select id="filter-month" class="px-2.5 py-2 text-xs sm:text-sm rounded-xl border border-slate-200 bg-white focus:border-emerald-500 outline-none">
+                <option value="all">Semua Bulan</option>
+              </select>
+              <select id="filter-day" class="hidden">
+                <option value="all">Semua Hari</option>
+                <option value="Isnin">Isnin</option>
+                <option value="Selasa">Selasa</option>
+                <option value="Rabu">Rabu</option>
+                <option value="Khamis">Khamis</option>
+                <option value="Jumaat">Jumaat</option>
+                <option value="Sabtu">Sabtu</option>
+                <option value="Ahad">Ahad</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Receipts List -->
+          <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden">
+            <div class="px-4 py-3.5 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <h2 id="active-folder-heading" class="text-sm sm:text-base font-bold text-slate-900">Semua Resit</h2>
+                <span id="filtered-badge" class="text-xs font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">0 resit</span>
+              </div>
+              <button id="add-manual-btn" type="button"
+                class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 hover:bg-emerald-50 px-3 py-1.5 rounded-lg border border-emerald-200 transition">
+                <i data-lucide="plus-circle" class="w-3.5 h-3.5"></i>
+                <span>Tambah / Imbas Baru</span>
+              </button>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-slate-50/80 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                    <th class="py-3 px-4">Kedai, Folder &amp; Bank</th>
+                    <th class="py-3 px-3">Masa</th>
+                    <th class="py-3 px-3">Hari</th>
+                    <th class="py-3 px-3">Tarikh / Bulan / Tahun</th>
+                    <th class="py-3 px-3 text-right">Masuk / Keluar (RM)</th>
+                    <th class="py-3 px-3 text-center">AI</th>
+                    <th class="py-3 px-4 text-right">Tindakan</th>
+                  </tr>
+                </thead>
+                <tbody id="receipt-table-body" class="divide-y divide-slate-100 text-sm"></tbody>
+              </table>
+            </div>
+            <div id="empty-state" class="hidden py-12 px-4 text-center">
+              <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
+                <i data-lucide="receipt" class="w-6 h-6"></i>
+              </div>
+              <p class="text-sm font-semibold text-slate-700">Tiada resit ditemui</p>
+              <p class="text-xs text-slate-500 mt-1">Cuba tukar penapis atau imbas resit baharu menggunakan Pengimbas AI.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: IMBAS & AI ENHANCE -->
+        <div id="tab-scanner" class="hidden space-y-5">
+          <div class="grid grid-cols-1 xl:grid-cols-12 gap-5">
+            <!-- Left: Image Upload + AI Enhancer -->
+            <div class="xl:col-span-7 bg-white rounded-2xl border border-slate-200/90 shadow-sm p-4 sm:p-5 space-y-4">
+              <!-- Mode Switcher: Scan Biasa (Kamera) vs AI Enhance (Resit Pudar) -->
+              <div class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-slate-100 border border-slate-200/80">
+                <button id="mode-camera-btn" type="button" data-scan-mode="camera"
+                  class="scan-mode-btn flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-xs font-bold transition text-slate-600 hover:text-slate-900">
+                  <i data-lucide="camera" class="w-4 h-4"></i>
+                  <span>Scan Biasa (Kamera)</span>
+                </button>
+                <button id="mode-ai-btn" type="button" data-scan-mode="ai"
+                  class="scan-mode-btn flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-xs font-bold transition bg-white text-emerald-700 shadow-sm">
+                  <i data-lucide="sparkles" class="w-4 h-4"></i>
+                  <span>AI Enhance (Resit Pudar)</span>
+                </button>
+              </div>
+
+              <!-- PANEL A: SCAN BIASA (KAMERA) -->
+              <div id="normal-camera-panel" class="hidden space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
+                      <i data-lucide="camera" class="w-4 h-4 text-emerald-600"></i>
+                      <span>Scan Biasa Guna Kamera</span>
+                    </h2>
+                    <p class="text-xs text-slate-500 mt-0.5">Tangkap gambar resit terus guna kamera telefon tanpa tapisan AI, atau pilih dari galeri.</p>
+                  </div>
+                </div>
+
+                <div class="relative rounded-2xl bg-slate-900 overflow-hidden border border-slate-200 min-h-[280px] flex flex-col items-center justify-center p-4">
+                  <video id="camera-video" autoplay playsinline muted class="hidden w-full max-h-[340px] object-cover rounded-xl"></video>
+                  <img id="normal-captured-preview" alt="Pratonton Resit Kamera" class="hidden max-w-full max-h-[340px] object-contain rounded-xl border border-slate-700" />
+                  <div id="camera-idle-msg" class="text-center py-6 px-4">
+                    <div class="w-14 h-14 rounded-2xl bg-slate-800 text-emerald-400 flex items-center justify-center mx-auto mb-3">
+                      <i data-lucide="camera" class="w-7 h-7"></i>
+                    </div>
+                    <p class="text-sm font-semibold text-white">Sedia untuk Scan Biasa</p>
+                    <p class="text-xs text-slate-400 mt-1 max-w-xs mx-auto">Buka kamera langsung di bawah atau gunakan kamera asli telefon Android anda.</p>
+                  </div>
+                </div>
+
+                <div class="flex flex-wrap gap-2">
+                  <button id="start-camera-btn" type="button"
+                    class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition">
+                    <i data-lucide="video" class="w-4 h-4"></i>
+                    <span>Buka Kamera Langsung</span>
+                  </button>
+                  <button id="snap-photo-btn" type="button"
+                    class="hidden flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-blue-600 hover:bg-blue-700 text-white shadow-sm transition">
+                    <i data-lucide="aperture" class="w-4 h-4"></i>
+                    <span>Tangkap Gambar</span>
+                  </button>
+                  <button id="stop-camera-btn" type="button"
+                    class="hidden px-3 py-2.5 rounded-xl text-xs font-semibold bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 transition">
+                    Tutup Kamera
+                  </button>
+                  <label class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-900 hover:bg-slate-800 text-white cursor-pointer transition">
+                    <i data-lucide="smartphone" class="w-4 h-4"></i>
+                    <span>Kamera Fon / Galeri</span>
+                    <input id="normal-camera-input" type="file" accept="image/*" capture="environment" class="hidden" />
+                  </label>
+                </div>
+
+                <div id="normal-after-capture" class="hidden flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl bg-emerald-50 border border-emerald-200">
+                  <span class="text-xs font-semibold text-emerald-800">Gambar resit disimpan! Sila isi butiran di sebelah kanan.</span>
+                  <button id="send-to-ai-btn" type="button"
+                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-emerald-700 border border-emerald-300 hover:bg-emerald-100 transition">
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                    <span>Resit Pudar? Guna AI Enhance</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- PANEL B: AI ENHANCE (RESIT PUDAR) -->
+              <div id="ai-enhancer-panel" class="space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
+                    <i data-lucide="sparkles" class="w-4 h-4 text-emerald-600"></i>
+                    <span>Pengimbas AI &amp; Pemulih Resit Pudar</span>
+                  </h2>
+                  <p class="text-xs text-slate-500 mt-0.5">Muat naik gambar resit atau uji dengan sampel resit pudar untuk tingkatkan kejelasan teks.</p>
+                </div>
+                <label class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-900 hover:bg-slate-800 text-white cursor-pointer transition">
+                  <i data-lucide="camera" class="w-3.5 h-3.5"></i>
+                  <span>Muat Naik / Kamera</span>
+                  <input id="receipt-file-input" type="file" accept="image/*" capture="environment" class="hidden" />
+                </label>
+              </div>
+
+              <!-- Quick Demo Faded Receipts -->
+              <div class="flex flex-wrap items-center gap-2 bg-slate-50 p-2.5 rounded-xl border border-slate-200/70">
+                <span class="text-[11px] font-semibold text-slate-500 px-1">Uji Resit Pudar:</span>
+                <button type="button" data-demo="petronas" class="demo-receipt-btn px-2.5 py-1 rounded-lg text-xs font-medium bg-white border border-slate-200 hover:border-emerald-400 hover:text-emerald-700 transition">PETRONAS (Pudar)</button>
+                <button type="button" data-demo="speedmart" class="demo-receipt-btn px-2.5 py-1 rounded-lg text-xs font-medium bg-white border border-slate-200 hover:border-emerald-400 hover:text-emerald-700 transition">99 Speedmart (Pudar)</button>
+                <button type="button" data-demo="kopi" class="demo-receipt-btn px-2.5 py-1 rounded-lg text-xs font-medium bg-white border border-slate-200 hover:border-emerald-400 hover:text-emerald-700 transition">Zus Coffee (Samar)</button>
+              </div>
+
+              <!-- Visual Canvas Comparison Stage -->
+              <div id="canvas-stage" class="relative rounded-2xl bg-slate-900 overflow-hidden border border-slate-200 min-h-[340px] flex items-center justify-center">
+                <div id="upload-placeholder" class="text-center p-8">
+                  <div class="w-14 h-14 rounded-2xl bg-slate-800 text-emerald-400 flex items-center justify-center mx-auto mb-3">
+                    <i data-lucide="image-plus" class="w-7 h-7"></i>
+                  </div>
+                  <p class="text-sm font-semibold text-white">Muat naik gambar resit anda di sini</p>
+                  <p class="text-xs text-slate-400 mt-1 max-w-xs mx-auto">Atau klik salah satu butang "Uji Resit Pudar" di atas untuk melihat fungsi AI Enhance secara langsung.</p>
+                </div>
+
+                <div id="compare-wrapper" class="hidden relative w-full flex items-center justify-center py-4 px-3 select-none">
+                  <div class="relative inline-block max-w-full overflow-hidden rounded-xl shadow-2xl border border-slate-700 bg-white">
+                    <!-- Enhanced Canvas (Full Base) -->
+                    <canvas id="enhanced-canvas" class="block max-w-full h-auto max-h-[420px]"></canvas>
+                    <!-- Original Canvas Clipped on Left -->
+                    <div id="original-clip" class="absolute inset-0 overflow-hidden pointer-events-none" style="clip-path: inset(0 50% 0 0);">
+                      <canvas id="original-canvas" class="block max-w-full h-auto max-h-[420px]"></canvas>
+                    </div>
+                    <!-- Split Line -->
+                    <div id="split-line" class="absolute top-0 bottom-0 w-0.5 bg-emerald-400 shadow-[0_0_8px_rgba(16,185,129,0.9)] pointer-events-none" style="left: 50%;"></div>
+                    <!-- Labels -->
+                    <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md bg-slate-900/80 text-white text-[10px] font-bold uppercase tracking-wider">Asal (Pudar)</span>
+                    <span class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-md bg-emerald-600/90 text-white text-[10px] font-bold uppercase tracking-wider">AI Enhanced</span>
+                    <!-- Scan Laser -->
+                    <div id="scan-laser" class="hidden scan-laser"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Split Slider + AI Enhance Controls -->
+              <div id="enhancer-controls" class="space-y-4">
+                <div class="flex items-center gap-3">
+                  <span class="text-[11px] font-semibold text-slate-500 whitespace-nowrap">Banding Asal / AI</span>
+                  <input id="compare-range" type="range" min="0" max="100" value="50" class="compare-slider flex-1 h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer" />
+                  <span id="compare-pct" class="text-[11px] font-bold text-slate-700 w-9 text-right">50%</span>
+                </div>
+
+                <div class="flex flex-wrap gap-2">
+                  <button id="ai-auto-enhance-btn" type="button"
+                    class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition">
+                    <i data-lucide="wand-2" class="w-4 h-4"></i>
+                    <span>AI Enhance Resit Pudar</span>
+                  </button>
+                  <button id="ai-scan-extract-btn" type="button"
+                    class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-blue-600 hover:bg-blue-700 text-white shadow-sm transition">
+                    <i data-lucide="scan-text" class="w-4 h-4"></i>
+                    <span>Imbas AI &amp; Ekstrak Data</span>
+                  </button>
+                  <button id="reset-enhance-btn" type="button"
+                    class="px-3 py-2.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+                    Set Semula
+                  </button>
+                </div>
+
+                <!-- Fine-tune sliders -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-slate-100">
+                  <div>
+                    <div class="flex justify-between text-xs mb-1">
+                      <span class="font-medium text-slate-600">Pulih Dakwat Pudar</span>
+                      <span id="val-ink" class="font-bold text-slate-800">0%</span>
+                    </div>
+                    <input id="ctrl-ink" type="range" min="0" max="100" value="0" class="w-full accent-emerald-600" />
+                  </div>
+                  <div>
+                    <div class="flex justify-between text-xs mb-1">
+                      <span class="font-medium text-slate-600">Kontras Teks</span>
+                      <span id="val-contrast" class="font-bold text-slate-800">0%</span>
+                    </div>
+                    <input id="ctrl-contrast" type="range" min="0" max="100" value="0" class="w-full accent-emerald-600" />
+                  </div>
+                  <div>
+                    <div class="flex justify-between text-xs mb-1">
+                      <span class="font-medium text-slate-600">Putihkan Latar Belakang</span>
+                      <span id="val-whiten" class="font-bold text-slate-800">0%</span>
+                    </div>
+                    <input id="ctrl-whiten" type="range" min="0" max="100" value="0" class="w-full accent-emerald-600" />
+                  </div>
+                  <div>
+                    <div class="flex justify-between text-xs mb-1">
+                      <span class="font-medium text-slate-600">Tajamkan Detail</span>
+                      <span id="val-sharp" class="font-bold text-slate-800">0%</span>
+                    </div>
+                    <input id="ctrl-sharp" type="range" min="0" max="100" value="0" class="w-full accent-emerald-600" />
+                  </div>
+                </div>
+              </div>
+              </div><!-- /#ai-enhancer-panel -->
+            </div>
+
+            <!-- Right: Extracted Data Form -->
+            <div class="xl:col-span-5 bg-white rounded-2xl border border-slate-200/90 shadow-sm p-4 sm:p-5">
+              <div class="flex items-center justify-between mb-4">
+                <h3 class="text-base font-bold text-slate-900">Butiran Resit</h3>
+                <span id="ai-status-pill" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600">
+                  Sedia diimbas
+                </span>
+              </div>
+
+              <form id="receipt-form" class="space-y-3.5">
+                <!-- Duit Keluar / Duit Masuk Selector -->
+                <div>
+                  <span class="block text-xs font-semibold text-slate-700 mb-1.5">Jenis Transaksi</span>
+                  <div class="grid grid-cols-2 gap-2">
+                    <button id="flow-out-btn" type="button" data-flow="out"
+                      class="flow-choice-btn flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl text-xs font-bold border-2 border-rose-500 bg-rose-50 text-rose-700 transition">
+                      <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                      <span>Duit Keluar</span>
+                    </button>
+                    <button id="flow-in-btn" type="button" data-flow="in"
+                      class="flow-choice-btn flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl text-xs font-bold border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 transition">
+                      <i data-lucide="arrow-down-left" class="w-4 h-4"></i>
+                      <span>Duit Masuk</span>
+                    </button>
+                  </div>
+                  <input id="f-flow" type="hidden" value="out" />
+                </div>
+
+                <div>
+                  <label for="f-merchant" class="block text-xs font-semibold text-slate-700 mb-1">Nama Kedai / Sumber</label>
+                  <input id="f-merchant" type="text" required placeholder="Contoh: PETRONAS Seksyen 7 / Bayaran Klien"
+                    class="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-300 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none" />
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label for="f-amount" class="block text-xs font-semibold text-slate-700 mb-1">Jumlah (RM)</label>
+                    <input id="f-amount" type="number" step="0.01" min="0" required placeholder="0.00"
+                      class="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-300 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none" />
+                  </div>
+                  <div>
+                    <div class="flex items-center justify-between mb-1">
+                      <label for="f-folder" class="block text-xs font-semibold text-slate-700">Simpan ke Folder</label>
+                      <button id="inline-add-folder-toggle" type="button" class="text-[11px] font-bold text-emerald-700 hover:underline">+ Custom</button>
+                    </div>
+                    <select id="f-folder" required
+                      class="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 bg-white focus:border-emerald-500 outline-none"></select>
+                    <!-- Inline Custom Folder Input -->
+                    <div id="inline-folder-box" class="hidden mt-2 flex gap-1.5">
+                      <input id="inline-folder-input" type="text" maxlength="30" placeholder="Taip nama folder baru..."
+                        class="flex-1 min-w-0 px-2.5 py-1.5 text-xs rounded-lg border border-emerald-400 focus:outline-none" />
+                      <button id="inline-folder-save" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 text-white hover:bg-emerald-700 shrink-0">Tambah</button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Bank / Kaedah Bayaran + Custom Bank -->
+                <div>
+                  <div class="flex items-center justify-between mb-1">
+                    <label for="f-bank" class="block text-xs font-semibold text-slate-700">Bayaran Guna Bank / Kaedah</label>
+                    <button id="inline-add-bank-toggle" type="button" class="text-[11px] font-bold text-blue-700 hover:underline">+ Bank Custom</button>
+                  </div>
+                  <select id="f-bank" required
+                    class="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 bg-white focus:border-emerald-500 outline-none"></select>
+                  <div id="inline-bank-box" class="hidden mt-2 flex gap-1.5">
+                    <input id="inline-bank-input" type="text" maxlength="30" placeholder="Contoh: GXBank / MAE / ShopeePay"
+                      class="flex-1 min-w-0 px-2.5 py-1.5 text-xs rounded-lg border border-blue-400 focus:outline-none" />
+                    <button id="inline-bank-save" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-blue-600 text-white hover:bg-blue-700 shrink-0">Tambah</button>
+                  </div>
+                </div>
+
+                <!-- Explicit Masa, Tarikh, Hari, Bulan, Tahun -->
+                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-3">
+                  <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
+                    <i data-lucide="calendar-clock" class="w-3.5 h-3.5 text-emerald-600"></i>
+                    <span>Rekod Masa, Hari, Tarikh, Bulan &amp; Tahun</span>
+                  </p>
+                  <div class="grid grid-cols-2 gap-3">
+                    <div>
+                      <label for="f-date" class="block text-[11px] font-semibold text-slate-600 mb-1">Tarikh Penuh</label>
+                      <input id="f-date" type="date" required
+                        class="w-full px-3 py-1.5 text-sm rounded-lg border border-slate-300 bg-white focus:border-emerald-500 outline-none" />
+                    </div>
+                    <div>
+                      <label for="f-time" class="block text-[11px] font-semibold text-slate-600 mb-1">Masa</label>
+                      <input id="f-time" type="time" required
+                        class="w-full px-3 py-1.5 text-sm rounded-lg border border-slate-300 bg-white focus:border-emerald-500 outline-none" />
+                    </div>
+                  </div>
+                  <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
+                    <div class="bg-white rounded-lg p-2 border border-slate-200/80">
+                      <span class="block text-[10px] font-semibold text-slate-400 uppercase">Hari</span>
+                      <span id="preview-hari" class="text-xs font-bold text-slate-800 truncate block">Rabu</span>
+                    </div>
+                    <div class="bg-white rounded-lg p-2 border border-slate-200/80">
+                      <span class="block text-[10px] font-semibold text-slate-400 uppercase">Tarikh</span>
+                      <span id="preview-tarikh" class="text-xs font-bold text-slate-800 truncate block">30</span>
+                    </div>
+                    <div class="bg-white rounded-lg p-2 border border-slate-200/80">
+                      <span class="block text-[10px] font-semibold text-slate-400 uppercase">Bulan</span>
+                      <span id="preview-bulan" class="text-xs font-bold text-slate-800 truncate block">Disember</span>
+                    </div>
+                    <div class="bg-white rounded-lg p-2 border border-slate-200/80">
+                      <span class="block text-[10px] font-semibold text-slate-400 uppercase">Tahun</span>
+                      <span id="preview-tahun" class="text-xs font-bold text-slate-800 truncate block">2026</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div>
+                  <label for="f-notes" class="block text-xs font-semibold text-slate-700 mb-1">Catatan / Item Resit</label>
+                  <textarea id="f-notes" rows="2" placeholder="Contoh: RON95 35.0L, No. Resit #4829"
+                    class="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-300 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none resize-none"></textarea>
+                </div>
+
+                <label class="flex items-center gap-2 text-xs text-slate-600 cursor-pointer">
+                  <input id="f-ai-enhanced" type="checkbox" class="rounded text-emerald-600 focus:ring-emerald-500" />
+                  <span>Tanda sebagai resit dipertingkat AI (AI Enhanced)</span>
+                </label>
+
+                <button type="submit"
+                  class="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-sm font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition">
+                  <i data-lucide="save" class="w-4 h-4"></i>
+                  <span>Simpan Resit &amp; Segerak Folder</span>
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: GOOGLE SHEET / EXCEL -->
+        <div id="tab-sheet" class="hidden space-y-5">
+          <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-4 sm:p-5">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+              <div>
+                <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
+                  <i data-lucide="file-spreadsheet" class="w-5 h-5 text-emerald-600"></i>
+                  <span>Paparan Jadual Excel &amp; Google Sheets</span>
+                </h2>
+                <p class="text-xs text-slate-500 mt-0.5">Akaun: <span id="sheet-account-email" class="font-semibold text-slate-700"></span> • Folder: <span id="sheet-folder-name" class="font-semibold text-emerald-700">Semua Resit</span></p>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button id="sheet-copy-btn" type="button"
+                  class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 transition">
+                  <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                  <span>Salin untuk Google Sheets</span>
+                </button>
+                <button id="sheet-csv-btn" type="button"
+                  class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+                  <i data-lucide="file-down" class="w-3.5 h-3.5"></i>
+                  <span>Muat Turun CSV</span>
+                </button>
+                <button id="sheet-xls-btn" type="button"
+                  class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white transition">
+                  <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                  <span>Muat Turun Excel (.xls)</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="overflow-x-auto border border-slate-200 rounded-xl">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="bg-emerald-50/90 text-emerald-900 border-b border-emerald-200 font-bold">
+                    <th class="py-2.5 px-3 border-r border-emerald-100">No</th>
+                    <th class="py-2.5 px-3 border-r border-emerald-100">Folder</th>
+                    <th class="py-2.5 px-3 border-r border-emerald-100">Jenis</th>
+                    <th class="py-2.5 px-3 border-r border-emerald-100">Bank / Bayaran</th>
+                    <th class="py-2.5 px-3 border-r border-emerald-100">Nama Kedai</th>
+                    <th class="py-2.5 px-3 border-r border-emerald-100 text-right">Jumlah (RM)</th>
+                    <th class="py-2.5 px-3 border-r border-emerald-100">Masa</th>
+                    <th class="py-2.5 px-3 border-r border-emerald-100">Hari</th>
+                    <th class="py-2.5 px-3 border-r border-emerald-100">Tarikh</th>
+                    <th class="py-2.5 px-3 border-r border-emerald-100">Bulan</th>
+                    <th class="py-2.5 px-3 border-r border-emerald-100">Tahun</th>
+                    <th class="py-2.5 px-3 border-r border-emerald-100">AI Enhance</th>
+                    <th class="py-2.5 px-3">Catatan</th>
+                  </tr>
+                </thead>
+                <tbody id="sheet-preview-body" class="divide-y divide-slate-200 font-mono text-[11px]"></tbody>
+                <tfoot>
+                  <tr class="bg-slate-100 font-bold text-slate-900 border-t-2 border-slate-300">
+                    <td colspan="5" class="py-2.5 px-3 text-right">BAKI BERSIH (MASUK - KELUAR):</td>
+                    <td id="sheet-grand-total" class="py-2.5 px-3 text-right font-mono">RM 0.00</td>
+                    <td colspan="7" class="py-2.5 px-3 text-slate-500 font-sans font-normal text-[11px]">Sedia untuk terus ditampal (Ctrl+V) ke Google Sheets atau dibuka dalam Excel</td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 4: ANALITIK & LAPORAN (MINGGUAN / BULANAN / TAHUNAN) -->
+        <div id="tab-analytics" class="hidden space-y-5">
+          <!-- Report Controls Bar -->
+          <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-4 space-y-3.5">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 class="text-base font-bold text-slate-900">Laporan Kewangan &amp; Analitik</h2>
+                <p class="text-xs text-slate-500">Pilih tempoh laporan dan bahagian yang ingin dipaparkan.</p>
+              </div>
+              <div class="inline-flex p-1 rounded-xl bg-slate-100 border border-slate-200">
+                <button type="button" data-report-period="weekly" class="report-period-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 transition">Mingguan</button>
+                <button type="button" data-report-period="monthly" class="report-period-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 text-white shadow-sm transition">Bulanan</button>
+                <button type="button" data-report-period="yearly" class="report-period-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 transition">Tahunan</button>
+              </div>
+            </div>
+
+            <!-- Customizable Section Visibility Toggles -->
+            <div class="flex flex-wrap items-center gap-3 pt-2.5 border-t border-slate-100 text-xs">
+              <span class="font-bold text-slate-500 uppercase text-[10px] tracking-wider">Paparkan:</span>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer text-slate-700 font-medium">
+                <input id="show-sec-summary" type="checkbox" checked class="accent-emerald-600 rounded" />
+                <span>Masuk vs Keluar</span>
+              </label>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer text-slate-700 font-medium">
+                <input id="show-sec-trend" type="checkbox" checked class="accent-emerald-600 rounded" />
+                <span>Graf Tempoh</span>
+              </label>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer text-slate-700 font-medium">
+                <input id="show-sec-bank" type="checkbox" checked class="accent-emerald-600 rounded" />
+                <span>Pecahan Bank</span>
+              </label>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer text-slate-700 font-medium">
+                <input id="show-sec-folder" type="checkbox" checked class="accent-emerald-600 rounded" />
+                <span>Pecahan Folder</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Section 1: Masuk vs Keluar Animated Progress Card -->
+          <div id="rep-sec-summary" class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 id="rep-summary-title" class="text-sm font-bold text-slate-900">Ringkasan Aliran Tunai (Bulanan)</h3>
+              <span id="rep-net-badge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">Baki: RM 0.00</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200/80">
+                <div class="flex justify-between text-xs font-bold text-emerald-800 mb-1.5">
+                  <span>Duit Masuk</span>
+                  <span id="rep-in-val">RM 0.00 (0%)</span>
+                </div>
+                <div class="w-full h-3 rounded-full bg-white overflow-hidden border border-emerald-200">
+                  <div id="rep-in-bar" class="h-full bg-emerald-500 rounded-full progress-bar-fill" style="width: 0%;"></div>
+                </div>
+              </div>
+              <div class="p-3.5 rounded-xl bg-rose-50/70 border border-rose-200/80">
+                <div class="flex justify-between text-xs font-bold text-rose-800 mb-1.5">
+                  <span>Duit Keluar</span>
+                  <span id="rep-out-val">RM 0.00 (0%)</span>
+                </div>
+                <div class="w-full h-3 rounded-full bg-white overflow-hidden border border-rose-200">
+                  <div id="rep-out-bar" class="h-full bg-rose-500 rounded-full progress-bar-fill" style="width: 0%;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Section 2: Trend Chart (Weekly / Monthly / Yearly) -->
+          <div id="rep-sec-trend" class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-5">
+            <h3 id="rep-trend-title" class="text-sm font-bold text-slate-900 mb-1">Graf Aliran Tunai Mengikut Bulan (RM)</h3>
+            <p class="text-xs text-slate-500 mb-4">Perbandingan Duit Masuk (Hijau) dan Duit Keluar (Merah).</p>
+            <div class="relative h-72">
+              <canvas id="month-chart"></canvas>
+            </div>
+          </div>
+
+          <!-- Section 3 & 4: Bank Progress Breakdown + Folder Chart & Progress -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <div id="rep-sec-bank" class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-5">
+              <h3 class="text-sm font-bold text-slate-900 mb-1">Pecahan Mengikut Bank / Kaedah Bayaran</h3>
+              <p class="text-xs text-slate-500 mb-4">Animasi progres peratusan transaksi setiap bank.</p>
+              <div id="bank-progress-list" class="space-y-3"></div>
+            </div>
+
+            <div id="rep-sec-folder" class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-5 space-y-4">
+              <div>
+                <h3 class="text-sm font-bold text-slate-900 mb-1">Pecahan Mengikut Folder (RM)</h3>
+                <p class="text-xs text-slate-500">Jumlah transaksi bagi setiap folder aktif anda.</p>
+              </div>
+              <div class="relative h-56">
+                <canvas id="folder-chart"></canvas>
+              </div>
+              <div id="folder-progress-list" class="space-y-2.5 pt-2 border-t border-slate-100"></div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- MODAL: CREATE FOLDER -->
+  <div id="folder-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs">
+    <div class="bg-white rounded-2xl shadow-xl border border-slate-200 w-full max-w-sm p-5">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-base font-bold text-slate-900">Cipta Folder Baharu</h3>
+        <button id="close-folder-modal" type="button" class="p-1 rounded-lg hover:bg-slate-100 text-slate-500">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <form id="folder-form" class="space-y-4">
+        <div>
+          <label for="new-folder-name" class="block text-xs font-semibold text-slate-700 mb-1">Nama Folder</label>
+          <input id="new-folder-name" type="text" required maxlength="30" placeholder="Contoh: Tuntutan Pejabat 2026"
+            class="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-300 focus:border-emerald-500 outline-none" />
+        </div>
+        <div>
+          <span class="block text-xs font-semibold text-slate-700 mb-2">Pilih Warna Label</span>
+          <div id="color-picker" class="flex gap-2">
+            <button type="button" data-color="emerald" class="color-dot w-7 h-7 rounded-full bg-emerald-500 ring-2 ring-offset-2 ring-emerald-600"></button>
+            <button type="button" data-color="blue" class="color-dot w-7 h-7 rounded-full bg-blue-500"></button>
+            <button type="button" data-color="amber" class="color-dot w-7 h-7 rounded-full bg-amber-500"></button>
+            <button type="button" data-color="violet" class="color-dot w-7 h-7 rounded-full bg-violet-500"></button>
+            <button type="button" data-color="rose" class="color-dot w-7 h-7 rounded-full bg-rose-500"></button>
+          </div>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button id="cancel-folder-modal" type="button" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100">Batal</button>
+          <button type="submit" class="px-4 py-2 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white">Simpan Folder</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: VIEW RECEIPT DETAIL & IMAGE -->
+  <div id="detail-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/55 backdrop-blur-xs">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-lg max-h-[90vh] overflow-y-auto p-5">
+      <div class="flex items-center justify-between mb-3 pb-3 border-b border-slate-100">
+        <div>
+          <h3 id="detail-merchant" class="text-base font-bold text-slate-900">Butiran Resit</h3>
+          <p id="detail-datetime" class="text-xs text-slate-500"></p>
+        </div>
+        <button id="close-detail-modal" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div id="detail-image-wrap" class="mb-4 rounded-xl overflow-hidden bg-slate-100 border border-slate-200 flex items-center justify-center min-h-[180px]">
+        <img id="detail-image" alt="Gambar Resit" class="max-w-full max-h-[340px] object-contain" />
+      </div>
+      <div class="grid grid-cols-2 gap-3 text-xs mb-4">
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+          <span class="text-slate-400 block">Jumlah</span>
+          <span id="detail-amount" class="text-base font-extrabold text-emerald-700"></span>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+          <span class="text-slate-400 block">Folder</span>
+          <span id="detail-folder" class="text-sm font-bold text-slate-800"></span>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+          <span class="text-slate-400 block">Bank / Bayaran</span>
+          <span id="detail-bank" class="text-sm font-bold text-blue-700"></span>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+          <span class="text-slate-400 block">Jenis Transaksi</span>
+          <span id="detail-flow" class="text-sm font-bold text-slate-800"></span>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-100 col-span-2">
+          <span class="text-slate-400 block">Masa / Hari / Tarikh / Bulan / Tahun</span>
+          <span id="detail-full-date" class="text-xs font-semibold text-slate-800"></span>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-100 col-span-2">
+          <span class="text-slate-400 block">Catatan</span>
+          <span id="detail-notes" class="text-xs text-slate-700"></span>
+        </div>
+      </div>
+      <div class="flex justify-end">
+        <button id="close-detail-btn" type="button" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-white hover:bg-slate-800">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: CONFIRM DELETE -->
+  <div id="confirm-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50">
+    <div class="bg-white rounded-2xl shadow-xl border border-slate-200 w-full max-w-sm p-5">
+      <h3 class="text-base font-bold text-slate-900 mb-1.5">Padam Resit?</h3>
+      <p id="confirm-msg" class="text-xs text-slate-500 mb-5">Adakah anda pasti mahu memadam rekod resit ini?</p>
+      <div class="flex justify-end gap-2">
+        <button id="confirm-cancel" type="button" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100">Batal</button>
+        <button id="confirm-ok" type="button" class="px-4 py-2 rounded-xl text-xs font-semibold bg-rose-600 hover:bg-rose-700 text-white">Padam</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const HARI_MY = ['Ahad', 'Isnin', 'Selasa', 'Rabu', 'Khamis', 'Jumaat', 'Sabtu'];
+      const BULAN_MY = [
+        'Januari', 'Februari', 'Mac', 'April', 'Mei', 'Jun',
+        'Julai', 'Ogos', 'September', 'Oktober', 'November', 'Disember'
+      ];
+      const COLOR_MAP = {
+        emerald: { dot: 'bg-emerald-500', badge: 'bg-emerald-50 text-emerald-700 border-emerald-200' },
+        blue: { dot: 'bg-blue-500', badge: 'bg-blue-50 text-blue-700 border-blue-200' },
+        amber: { dot: 'bg-amber-500', badge: 'bg-amber-50 text-amber-700 border-amber-200' },
+        violet: { dot: 'bg-violet-500', badge: 'bg-violet-50 text-violet-700 border-violet-200' },
+        rose: { dot: 'bg-rose-500', badge: 'bg-rose-50 text-rose-700 border-rose-200' }
+      };
+
+      const STORAGE_KEY = 'resitai_state_v1';
+
+      const DEFAULT_FOLDERS = [
+        { id: 'f-makan', name: 'Makan & Minum', color: 'amber' },
+        { id: 'f-petrol', name: 'Petrol & Tol', color: 'blue' },
+        { id: 'f-bisnes', name: 'Bisnes & Kerja', color: 'violet' },
+        { id: 'f-utiliti', name: 'Utiliti & Bil', color: 'emerald' }
+      ];
+
+      const DEFAULT_BANKS = [
+        'Maybank',
+        'CIMB Bank',
+        'Bank Islam',
+        'RHB Bank',
+        'Public Bank',
+        'Hong Leong Bank',
+        'Bank Rakyat',
+        'BSN',
+        "Touch 'n Go eWallet",
+        'Tunai (Cash)'
+      ];
+
+      const DEFAULT_RECEIPTS = [
+        {
+          id: 'r-101',
+          folderId: 'f-petrol',
+          bank: 'Maybank',
+          flow: 'out',
+          merchant: 'PETRONAS Seksyen 7 Shah Alam',
+          amount: 72.50,
+          dateStr: '2026-12-30',
+          timeStr: '08:42',
+          notes: 'RON95 35.36L • Pam 04 • Resit pudar dipulih AI',
+          aiEnhanced: true,
+          imageData: ''
+        },
+        {
+          id: 'r-106',
+          folderId: 'f-bisnes',
+          bank: 'CIMB Bank',
+          flow: 'in',
+          merchant: 'Deposit Klien — Sesi Fotografi',
+          amount: 450.00,
+          dateStr: '2026-12-29',
+          timeStr: '17:05',
+          notes: 'Bayaran masuk DuitNow QR',
+          aiEnhanced: false,
+          imageData: ''
+        },
+        {
+          id: 'r-102',
+          folderId: 'f-makan',
+          bank: "Touch 'n Go eWallet",
+          flow: 'out',
+          merchant: 'Zus Coffee Setia City Mall',
+          amount: 24.80,
+          dateStr: '2026-12-29',
+          timeStr: '15:18',
+          notes: 'Spanish Latte + Croissant • Resit digital',
+          aiEnhanced: true,
+          imageData: ''
+        },
+        {
+          id: 'r-103',
+          folderId: 'f-bisnes',
+          bank: 'Bank Islam',
+          flow: 'out',
+          merchant: '99 Speedmart Subang Jaya',
+          amount: 46.90,
+          dateStr: '2026-12-27',
+          timeStr: '19:05',
+          notes: 'Air mineral, tisu & bekalan penggambaran',
+          aiEnhanced: true,
+          imageData: ''
+        },
+        {
+          id: 'r-104',
+          folderId: 'f-utiliti',
+          bank: 'Maybank',
+          flow: 'out',
+          merchant: 'Tenaga Nasional Berhad (TNB)',
+          amount: 168.40,
+          dateStr: '2026-12-15',
+          timeStr: '11:20',
+          notes: 'Bil elektrik bulan Disember 2026',
+          aiEnhanced: false,
+          imageData: ''
+        },
+        {
+          id: 'r-105',
+          folderId: 'f-makan',
+          bank: 'CIMB Bank',
+          flow: 'out',
+          merchant: 'Restoran Nasi Kandar Pelita',
+          amount: 34.20,
+          dateStr: '2026-11-22',
+          timeStr: '13:10',
+          notes: 'Makan tengah hari bersama klien',
+          aiEnhanced: true,
+          imageData: ''
+        }
+      ];
+
+      let state = {
+        user: null,
+        folders: DEFAULT_FOLDERS.slice(),
+        banks: DEFAULT_BANKS.slice(),
+        receipts: DEFAULT_RECEIPTS.slice(),
+        activeFolderId: 'all',
+        activeTab: 'receipts',
+        reportPeriod: 'monthly',
+        lastSync: '30 Dis 2026, 09:54',
+        filters: { search: '', year: 'all', month: 'all', day: 'all', flow: 'all', bank: 'all' }
+      };
+
+      let selectedNewFolderColor = 'emerald';
+      let pendingDeleteId = null;
+      let originalImageBitmap = null; // HTMLCanvasElement holding raw uploaded/demo image
+      let activeDemoMeta = null;
+      let folderChartInstance = null;
+      let monthChartInstance = null;
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && Array.isArray(parsed.folders) && Array.isArray(parsed.receipts)) {
+              state.user = parsed.user || null;
+              state.folders = parsed.folders.length ? parsed.folders : DEFAULT_FOLDERS.slice();
+              state.banks = Array.isArray(parsed.banks) && parsed.banks.length ? parsed.banks : DEFAULT_BANKS.slice();
+              state.receipts = parsed.receipts.map(r => Object.assign({ bank: 'Maybank', flow: 'out' }, r));
+              state.lastSync = parsed.lastSync || state.lastSync;
+            }
+          }
+        } catch (e) {
+          // Ignore storage restrictions
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            user: state.user,
+            folders: state.folders,
+            banks: state.banks,
+            receipts: state.receipts,
+            lastSync: state.lastSync
+          }));
+        } catch (e) {
+          // Ignore quota/storage errors
+        }
+      }
+
+      function parseDateParts(dateStr) {
+        const parts = (dateStr || '2026-12-30').split('-').map(Number);
+        const y = parts[0] || 2026;
+        const m = (parts[1] || 12) - 1;
+        const d = parts[2] || 30;
+        const dt = new Date(y, m, d);
+        return {
+          hari: HARI_MY[dt.getDay()],
+          tarikh: String(d).padStart(2, '0'),
+          bulan: BULAN_MY[dt.getMonth()],
+          bulanIdx: dt.getMonth() + 1,
+          tahun: String(y)
+        };
+      }
+
+      function formatRM(num) {
+        const n = Number(num) || 0;
+        return 'RM ' + n.toFixed(2);
+      }
+
+      function formatTime12(timeStr) {
+        if (!timeStr) return '09:30 PG';
+        const parts = timeStr.split(':');
+        let h = parseInt(parts[0], 10);
+        const m = parts[1] || '00';
+        if (isNaN(h)) return timeStr;
+        const suffix = h >= 12 ? 'PTG' : 'PG';
+        const h12 = h % 12 === 0 ? 12 : h % 12;
+        return `${String(h12).padStart(2, '0')}:${m} ${suffix}`;
+      }
+
+      let progressTimer = null;
+      function runProgressAnimation(label, durationMs, onDone) {
+        if (progressTimer) clearInterval(progressTimer);
+        const wrap = document.getElementById('global-progress-wrap');
+        const lbl = document.getElementById('global-progress-label');
+        const pctEl = document.getElementById('global-progress-pct');
+        const bar = document.getElementById('global-progress-bar');
+        wrap.classList.remove('hidden');
+        lbl.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span><span>${label}</span>`;
+        let pct = 12;
+        bar.style.width = pct + '%';
+        pctEl.textContent = pct + '%';
+        const steps = Math.max(4, Math.floor(durationMs / 90));
+        let cur = 0;
+        progressTimer = setInterval(() => {
+          cur++;
+          pct = Math.min(100, Math.round(12 + (88 * cur) / steps));
+          bar.style.width = pct + '%';
+          pctEl.textContent = pct + '%';
+          if (cur >= steps) {
+            clearInterval(progressTimer);
+            progressTimer = null;
+            setTimeout(() => {
+              wrap.classList.add('hidden');
+              if (typeof onDone === 'function') onDone();
+            }, 180);
+          }
+        }, 90);
+      }
+
+      function renderBankSelects() {
+        const fBank = document.getElementById('f-bank');
+        const prevForm = fBank.value;
+        fBank.innerHTML = state.banks.map(b => `<option value="${b}">${b}</option>`).join('');
+        if (prevForm && state.banks.includes(prevForm)) fBank.value = prevForm;
+
+        const filtBank = document.getElementById('filter-bank');
+        const prevFilt = state.filters.bank;
+        filtBank.innerHTML = '<option value="all">Semua Bank</option>' +
+          state.banks.map(b => `<option value="${b}" ${prevFilt === b ? 'selected' : ''}>${b}</option>`).join('');
+      }
+
+      function showToast(msg, type = 'success') {
+        const container = document.getElementById('toast-container');
+        const el = document.createElement('div');
+        const bg = type === 'error' ? 'bg-rose-600' : type === 'info' ? 'bg-blue-600' : 'bg-slate-900';
+        el.className = `${bg} text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-lg flex items-center gap-2 pointer-events-auto transition-all duration-200`;
+        el.innerHTML = `<span>${msg}</span>`;
+        container.appendChild(el);
+        setTimeout(() => {
+          el.classList.add('opacity-0', 'translate-y-2');
+          setTimeout(() => el.remove(), 220);
+        }, 3000);
+      }
+
+      function updateLiveClock() {
+        const now = new Date();
+        const hari = HARI_MY[now.getDay()];
+        const d = now.getDate();
+        const bulan = BULAN_MY[now.getMonth()];
+        const tahun = now.getFullYear();
+        const hh = String(now.getHours()).padStart(2, '0');
+        const mm = String(now.getMinutes()).padStart(2, '0');
+        const el = document.getElementById('live-clock');
+        if (el) el.textContent = `${hari}, ${d} ${bulan} ${tahun} • ${hh}:${mm}`;
+      }
+
+      function getFolderById(id) {
+        return state.folders.find(f => f.id === id) || { id: 'f-other', name: 'Umum', color: 'emerald' };
+      }
+
+      function getFilteredReceipts() {
+        return state.receipts.filter(r => {
+          if (state.activeFolderId !== 'all' && r.folderId !== state.activeFolderId) return false;
+          const p = parseDateParts(r.dateStr);
+          if (state.filters.year !== 'all' && p.tahun !== state.filters.year) return false;
+          if (state.filters.month !== 'all' && p.bulan !== state.filters.month) return false;
+          if (state.filters.day !== 'all' && p.hari !== state.filters.day) return false;
+          if (state.filters.flow !== 'all' && (r.flow || 'out') !== state.filters.flow) return false;
+          if (state.filters.bank !== 'all' && (r.bank || 'Maybank') !== state.filters.bank) return false;
+          if (state.filters.search.trim()) {
+            const q = state.filters.search.toLowerCase();
+            const fName = getFolderById(r.folderId).name.toLowerCase();
+            const bName = (r.bank || '').toLowerCase();
+            const hit = r.merchant.toLowerCase().includes(q) ||
+                        (r.notes || '').toLowerCase().includes(q) ||
+                        fName.includes(q) ||
+                        bName.includes(q) ||
+                        p.bulan.toLowerCase().includes(q) ||
+                        p.hari.toLowerCase().includes(q);
+            if (!hit) return false;
+          }
+          return true;
+        }).sort((a, b) => (b.dateStr + ' ' + b.timeStr).localeCompare(a.dateStr + ' ' + a.timeStr));
+      }
+
+      function populateFilterDropdowns() {
+        const yearSel = document.getElementById('filter-year');
+        const monthSel = document.getElementById('filter-month');
+        const years = Array.from(new Set(state.receipts.map(r => parseDateParts(r.dateStr).tahun))).sort().reverse();
+        const curY = state.filters.year;
+        yearSel.innerHTML = '<option value="all">Semua Tahun</option>' +
+          years.map(y => `<option value="${y}" ${curY === y ? 'selected' : ''}>Tahun ${y}</option>`).join('');
+
+        const curM = state.filters.month;
+        monthSel.innerHTML = '<option value="all">Semua Bulan</option>' +
+          BULAN_MY.map(m => `<option value="${m}" ${curM === m ? 'selected' : ''}>${m}</option>`).join('');
+      }
+
+      function renderFolders() {
+        const list = document.getElementById('folder-list');
+        const allTotal = state.receipts.reduce((s, r) => s + Number(r.amount || 0), 0);
+
+        let html = `
+          <button type="button" data-folder="all"
+            class="folder-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold transition ${
+              state.activeFolderId === 'all' ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : 'text-slate-700 hover:bg-slate-50 border border-transparent'
+            }">
+            <span class="flex items-center gap-2.5 min-w-0">
+              <i data-lucide="layers" class="w-4 h-4 shrink-0 ${state.activeFolderId === 'all' ? 'text-emerald-600' : 'text-slate-400'}"></i>
+              <span class="truncate">Semua Resit</span>
+            </span>
+            <span class="text-[11px] font-bold text-slate-500 ml-2">${state.receipts.length}</span>
+          </button>
+        `;
+
+        state.folders.forEach(folder => {
+          const items = state.receipts.filter(r => r.folderId === folder.id);
+          const sum = items.reduce((s, r) => s + Number(r.amount || 0), 0);
+          const active = state.activeFolderId === folder.id;
+          const colorDef = COLOR_MAP[folder.color] || COLOR_MAP.emerald;
+          html += `
+            <button type="button" data-folder="${folder.id}"
+              class="folder-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold transition ${
+                active ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : 'text-slate-700 hover:bg-slate-50 border border-transparent'
+              }">
+              <span class="flex items-center gap-2.5 min-w-0">
+                <span class="w-2.5 h-2.5 rounded-full shrink-0 ${colorDef.dot}"></span>
+                <span class="truncate">${folder.name}</span>
+              </span>
+              <span class="flex flex-col items-end ml-2 shrink-0">
+                <span class="text-[11px] font-bold ${active ? 'text-emerald-700' : 'text-slate-600'}">${formatRM(sum)}</span>
+                <span class="text-[10px] text-slate-400 font-normal">${items.length} resit</span>
+              </span>
+            </button>
+          `;
+        });
+
+        list.innerHTML = html;
+
+        // Also update folder dropdown in scanner form
+        const fSel = document.getElementById('f-folder');
+        const prevVal = fSel.value;
+        fSel.innerHTML = state.folders.map(f => `<option value="${f.id}">${f.name}</option>`).join('');
+        if (prevVal && state.folders.some(f => f.id === prevVal)) {
+          fSel.value = prevVal;
+        } else if (state.activeFolderId !== 'all') {
+          fSel.value = state.activeFolderId;
+        }
+
+        if (window.lucide) lucide.createIcons();
+      }
+
+      function renderReceipts() {
+        const rows = getFilteredReceipts();
+        const totalOut = rows.filter(r => (r.flow || 'out') === 'out').reduce((s, r) => s + Number(r.amount || 0), 0);
+        const totalIn = rows.filter(r => r.flow === 'in').reduce((s, r) => s + Number(r.amount || 0), 0);
+        const netTotal = totalIn - totalOut;
+        const gross = totalIn + totalOut;
+        const outPct = gross > 0 ? Math.round((totalOut / gross) * 100) : 0;
+        const inPct = gross > 0 ? Math.round((totalIn / gross) * 100) : 0;
+        const enhancedCount = rows.filter(r => r.aiEnhanced).length;
+        const avg = rows.length ? (totalIn + totalOut) / rows.length : 0;
+
+        const folderName = state.activeFolderId === 'all' ? 'Semua Resit' : getFolderById(state.activeFolderId).name;
+        document.getElementById('kpi-out').textContent = formatRM(totalOut);
+        document.getElementById('kpi-in').textContent = formatRM(totalIn);
+        document.getElementById('kpi-out-bar').style.width = outPct + '%';
+        document.getElementById('kpi-in-bar').style.width = inPct + '%';
+        const netEl = document.getElementById('kpi-total');
+        netEl.textContent = (netTotal < 0 ? '- ' : '+ ') + formatRM(Math.abs(netTotal));
+        netEl.className = `text-lg sm:text-2xl font-extrabold mt-1 ${netTotal < 0 ? 'text-rose-600' : 'text-emerald-600'}`;
+        document.getElementById('kpi-folder-label').textContent = folderName;
+        document.getElementById('kpi-count').textContent = String(rows.length);
+        document.getElementById('kpi-enhanced').textContent = String(enhancedCount);
+        document.getElementById('kpi-avg').textContent = formatRM(avg);
+        document.getElementById('active-folder-heading').textContent = folderName;
+        document.getElementById('filtered-badge').textContent = `${rows.length} resit`;
+
+        const tbody = document.getElementById('receipt-table-body');
+        const empty = document.getElementById('empty-state');
+
+        if (!rows.length) {
+          tbody.innerHTML = '';
+          empty.classList.remove('hidden');
+        } else {
+          empty.classList.add('hidden');
+          tbody.innerHTML = rows.map(r => {
+            const p = parseDateParts(r.dateStr);
+            const f = getFolderById(r.folderId);
+            const c = COLOR_MAP[f.color] || COLOR_MAP.emerald;
+            const isIn = r.flow === 'in';
+            const bankName = r.bank || 'Maybank';
+            return `
+              <tr class="hover:bg-slate-50/90 transition">
+                <td class="py-3.5 px-4">
+                  <div class="font-semibold text-slate-900 text-sm">${r.merchant}</div>
+                  <div class="flex flex-wrap items-center gap-1.5 mt-1">
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold border ${c.badge}">${f.name}</span>
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold bg-slate-100 text-slate-700 border border-slate-200">${bankName}</span>
+                    ${r.notes ? `<span class="text-[11px] text-slate-400 truncate max-w-[160px]">${r.notes}</span>` : ''}
+                  </div>
+                </td>
+                <td class="py-3.5 px-3 text-xs font-medium text-slate-700 whitespace-nowrap">${formatTime12(r.timeStr)}</td>
+                <td class="py-3.5 px-3 text-xs font-semibold text-slate-700 whitespace-nowrap">${p.hari}</td>
+                <td class="py-3.5 px-3 text-xs text-slate-700 whitespace-nowrap">
+                  <span class="font-bold text-slate-900">${p.tarikh}</span> ${p.bulan} <span class="text-slate-500">${p.tahun}</span>
+                </td>
+                <td class="py-3.5 px-3 text-right font-bold whitespace-nowrap ${isIn ? 'text-emerald-600' : 'text-rose-600'}">
+                  ${isIn ? '+' : '-'} ${formatRM(r.amount)}
+                  <span class="block text-[10px] font-semibold ${isIn ? 'text-emerald-500' : 'text-rose-400'}">${isIn ? 'Duit Masuk' : 'Duit Keluar'}</span>
+                </td>
+                <td class="py-3.5 px-3 text-center">
+                  ${r.aiEnhanced
+                    ? '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-50 text-blue-700 border border-blue-200">AI</span>'
+                    : '<span class="text-[11px] text-slate-400">—</span>'}
+                </td>
+                <td class="py-3.5 px-4 text-right whitespace-nowrap">
+                  <button type="button" data-view="${r.id}" class="view-receipt-btn p-1.5 rounded-lg text-slate-500 hover:text-emerald-700 hover:bg-emerald-50 transition" title="Lihat Butiran">
+                    <i data-lucide="eye" class="w-4 h-4"></i>
+                  </button>
+                  <button type="button" data-delete="${r.id}" class="delete-receipt-btn p-1.5 rounded-lg text-slate-500 hover:text-rose-600 hover:bg-rose-50 transition" title="Padam">
+                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                  </button>
+                </td>
+              </tr>
+            `;
+          }).join('');
+        }
+
+        renderSheetPreview(rows, netTotal, folderName);
+        if (state.activeTab === 'analytics') renderCharts();
+        if (window.lucide) lucide.createIcons();
+      }
+
+      function renderSheetPreview(rows, total, folderName) {
+        document.getElementById('sheet-account-email').textContent = state.user ? state.user.email : '';
+        document.getElementById('sheet-folder-name').textContent = folderName;
+        document.getElementById('sheet-grand-total').textContent = formatRM(total);
+
+        const body = document.getElementById('sheet-preview-body');
+        document.getElementById('sheet-grand-total').textContent = (total < 0 ? '- ' : '+ ') + formatRM(Math.abs(total));
+        if (!rows.length) {
+          body.innerHTML = '<tr><td colspan="13" class="py-6 text-center text-slate-400 font-sans">Tiada data dalam folder ini.</td></tr>';
+          return;
+        }
+        body.innerHTML = rows.map((r, i) => {
+          const p = parseDateParts(r.dateStr);
+          const f = getFolderById(r.folderId);
+          const isIn = r.flow === 'in';
+          return `
+            <tr class="hover:bg-emerald-50/30">
+              <td class="py-2 px-3 border-r border-slate-100 text-slate-400">${i + 1}</td>
+              <td class="py-2 px-3 border-r border-slate-100 font-sans font-medium text-slate-700">${f.name}</td>
+              <td class="py-2 px-3 border-r border-slate-100 font-sans font-bold ${isIn ? 'text-emerald-600' : 'text-rose-600'}">${isIn ? 'Duit Masuk' : 'Duit Keluar'}</td>
+              <td class="py-2 px-3 border-r border-slate-100 font-sans text-slate-700">${r.bank || 'Maybank'}</td>
+              <td class="py-2 px-3 border-r border-slate-100 font-sans font-semibold text-slate-900">${r.merchant}</td>
+              <td class="py-2 px-3 border-r border-slate-100 text-right font-bold ${isIn ? 'text-emerald-700' : 'text-rose-700'}">${isIn ? '+' : '-'}${Number(r.amount).toFixed(2)}</td>
+              <td class="py-2 px-3 border-r border-slate-100">${r.timeStr}</td>
+              <td class="py-2 px-3 border-r border-slate-100 font-sans">${p.hari}</td>
+              <td class="py-2 px-3 border-r border-slate-100">${p.tarikh}</td>
+              <td class="py-2 px-3 border-r border-slate-100 font-sans">${p.bulan}</td>
+              <td class="py-2 px-3 border-r border-slate-100">${p.tahun}</td>
+              <td class="py-2 px-3 border-r border-slate-100 font-sans">${r.aiEnhanced ? 'Ya' : 'Tidak'}</td>
+              <td class="py-2 px-3 font-sans text-slate-500">${r.notes || '-'}</td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      function getWeekLabel(dateStr) {
+        const p = parseDateParts(dateStr);
+        const dayNum = parseInt(p.tarikh, 10) || 1;
+        const wk = Math.ceil(dayNum / 7);
+        return `Mgg ${wk} (${p.bulan.slice(0, 3)})`;
+      }
+
+      function renderCharts() {
+        const period = state.reportPeriod || 'monthly';
+        const periodLabel = period === 'weekly' ? 'Mingguan' : period === 'yearly' ? 'Tahunan' : 'Bulanan';
+        document.getElementById('rep-summary-title').textContent = `Ringkasan Aliran Tunai (${periodLabel})`;
+        document.getElementById('rep-trend-title').textContent = `Graf Aliran Tunai — Laporan ${periodLabel} (RM)`;
+
+        const list = state.activeFolderId === 'all'
+          ? state.receipts
+          : state.receipts.filter(r => r.folderId === state.activeFolderId);
+
+        const sumIn = list.filter(r => r.flow === 'in').reduce((s, r) => s + Number(r.amount || 0), 0);
+        const sumOut = list.filter(r => (r.flow || 'out') === 'out').reduce((s, r) => s + Number(r.amount || 0), 0);
+        const gross = sumIn + sumOut;
+        const inPct = gross > 0 ? Math.round((sumIn / gross) * 100) : 0;
+        const outPct = gross > 0 ? Math.round((sumOut / gross) * 100) : 0;
+        const net = sumIn - sumOut;
+
+        document.getElementById('rep-in-val').textContent = `${formatRM(sumIn)} (${inPct}%)`;
+        document.getElementById('rep-out-val').textContent = `${formatRM(sumOut)} (${outPct}%)`;
+        const netBadge = document.getElementById('rep-net-badge');
+        netBadge.textContent = `Baki: ${net < 0 ? '- ' : '+ '}${formatRM(Math.abs(net))}`;
+        netBadge.className = `px-2.5 py-1 rounded-full text-xs font-bold border ${net < 0 ? 'bg-rose-50 text-rose-700 border-rose-200' : 'bg-emerald-50 text-emerald-700 border-emerald-200'}`;
+
+        // Reset then animate progress bars smoothly
+        const inBar = document.getElementById('rep-in-bar');
+        const outBar = document.getElementById('rep-out-bar');
+        inBar.style.width = '0%';
+        outBar.style.width = '0%';
+        requestAnimationFrame(() => {
+          setTimeout(() => {
+            inBar.style.width = inPct + '%';
+            outBar.style.width = outPct + '%';
+          }, 40);
+        });
+
+        // Bank animated progress breakdown
+        const bankMap = {};
+        list.forEach(r => {
+          const b = r.bank || 'Maybank';
+          bankMap[b] = (bankMap[b] || 0) + Number(r.amount || 0);
+        });
+        const bankEntries = Object.entries(bankMap).sort((a, b) => b[1] - a[1]);
+        const bankListEl = document.getElementById('bank-progress-list');
+        if (!bankEntries.length) {
+          bankListEl.innerHTML = '<p class="text-xs text-slate-400">Tiada transaksi direkodkan.</p>';
+        } else {
+          bankListEl.innerHTML = bankEntries.map(([bName, amt]) => {
+            const pct = gross > 0 ? Math.round((amt / gross) * 100) : 0;
+            return `
+              <div>
+                <div class="flex justify-between text-xs mb-1">
+                  <span class="font-semibold text-slate-700">${bName}</span>
+                  <span class="font-bold text-slate-900">${formatRM(amt)} <span class="text-slate-400 font-normal">(${pct}%)</span></span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-slate-100 overflow-hidden">
+                  <div class="anim-prog-item h-full bg-gradient-to-r from-blue-500 to-emerald-500 rounded-full progress-bar-fill" data-target="${pct}" style="width: 0%;"></div>
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+
+        // Folder animated progress breakdown
+        const folderLabels = state.folders.map(f => f.name);
+        const folderTotals = state.folders.map(f =>
+          state.receipts.filter(r => r.folderId === f.id).reduce((s, r) => s + Number(r.amount || 0), 0)
+        );
+        const allFolderSum = folderTotals.reduce((a, b) => a + b, 0);
+        const folderProgEl = document.getElementById('folder-progress-list');
+        folderProgEl.innerHTML = state.folders.map((f, idx) => {
+          const amt = folderTotals[idx];
+          const pct = allFolderSum > 0 ? Math.round((amt / allFolderSum) * 100) : 0;
+          const dot = (COLOR_MAP[f.color] || COLOR_MAP.emerald).dot;
+          return `
+            <div>
+              <div class="flex justify-between text-xs mb-1">
+                <span class="font-semibold text-slate-700 flex items-center gap-1.5"><span class="w-2 h-2 rounded-full ${dot}"></span>${f.name}</span>
+                <span class="font-bold text-slate-800">${formatRM(amt)} (${pct}%)</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-slate-100 overflow-hidden">
+                <div class="anim-prog-item h-full ${dot} rounded-full progress-bar-fill" data-target="${pct}" style="width: 0%;"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        requestAnimationFrame(() => {
+          setTimeout(() => {
+            document.querySelectorAll('.anim-prog-item').forEach(el => {
+              el.style.width = (el.dataset.target || 0) + '%';
+            });
+          }, 50);
+        });
+
+        if (!window.Chart) return;
+
+        const ctx1 = document.getElementById('folder-chart').getContext('2d');
+        if (folderChartInstance) folderChartInstance.destroy();
+        folderChartInstance = new Chart(ctx1, {
+          type: 'doughnut',
+          data: {
+            labels: folderLabels,
+            datasets: [{
+              data: folderTotals,
+              backgroundColor: ['#f59e0b', '#3b82f6', '#8b5cf6', '#10b981', '#f43f5e', '#06b6d4'],
+              borderWidth: 2,
+              borderColor: '#ffffff'
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { position: 'bottom', labels: { boxWidth: 11, font: { family: 'Inter', size: 11 } } }
+            }
+          }
+        });
+
+        // Period grouping (Weekly / Monthly / Yearly) for Masuk & Keluar
+        const bucketMap = {};
+        list.forEach(r => {
+          const p = parseDateParts(r.dateStr);
+          let key = `${p.bulan.slice(0, 3)} ${p.tahun}`;
+          if (period === 'weekly') key = getWeekLabel(r.dateStr);
+          if (period === 'yearly') key = `Tahun ${p.tahun}`;
+          if (!bucketMap[key]) bucketMap[key] = { in: 0, out: 0 };
+          if (r.flow === 'in') bucketMap[key].in += Number(r.amount || 0);
+          else bucketMap[key].out += Number(r.amount || 0);
+        });
+
+        const labels = Object.keys(bucketMap);
+        const inVals = labels.map(k => bucketMap[k].in);
+        const outVals = labels.map(k => bucketMap[k].out);
+
+        const ctx2 = document.getElementById('month-chart').getContext('2d');
+        if (monthChartInstance) monthChartInstance.destroy();
+        monthChartInstance = new Chart(ctx2, {
+          type: 'bar',
+          data: {
+            labels: labels.length ? labels : ['Tiada Data'],
+            datasets: [
+              { label: 'Duit Masuk (RM)', data: labels.length ? inVals : [0], backgroundColor: '#10b981', borderRadius: 6 },
+              { label: 'Duit Keluar (RM)', data: labels.length ? outVals : [0], backgroundColor: '#f43f5e', borderRadius: 6 }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { position: 'top', labels: { boxWidth: 12, font: { family: 'Inter', size: 11 } } } },
+            scales: {
+              y: { beginAtZero: true, grid: { color: '#f1f5f9' } },
+              x: { grid: { display: false } }
+            }
+          }
+        });
+      }
+
+      function switchTab(tabName) {
+        state.activeTab = tabName;
+        ['receipts', 'scanner', 'sheet', 'analytics'].forEach(t => {
+          document.getElementById('tab-' + t).classList.toggle('hidden', t !== tabName);
+        });
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+          const active = btn.dataset.tab === tabName;
+          btn.classList.toggle('bg-slate-900', active);
+          btn.classList.toggle('text-white', active);
+          btn.classList.toggle('text-slate-600', !active);
+          btn.classList.toggle('hover:bg-slate-100', !active);
+        });
+        if (tabName === 'analytics') renderCharts();
+      }
+
+      // === EXPORT FUNCTIONS (REAL EXCEL .XLS, CSV, & CLIPBOARD FOR GOOGLE SHEETS) ===
+      function buildExportRows() {
+        const rows = getFilteredReceipts();
+        return rows.map((r, i) => {
+          const p = parseDateParts(r.dateStr);
+          const f = getFolderById(r.folderId);
+          return [
+            i + 1,
+            f.name,
+            r.flow === 'in' ? 'Duit Masuk' : 'Duit Keluar',
+            r.bank || 'Maybank',
+            r.merchant,
+            Number(r.amount || 0).toFixed(2),
+            r.timeStr,
+            p.hari,
+            p.tarikh,
+            p.bulan,
+            p.tahun,
+            r.aiEnhanced ? 'Ya' : 'Tidak',
+            r.notes || ''
+          ];
+        });
+      }
+
+      function triggerDownload(blob, filename) {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      function exportCSV() {
+        runProgressAnimation('Menjana fail CSV untuk Google Sheets...', 650, () => {
+          const headers = ['No', 'Folder', 'Jenis', 'Bank / Bayaran', 'Nama Kedai', 'Jumlah (RM)', 'Masa', 'Hari', 'Tarikh', 'Bulan', 'Tahun', 'AI Enhance', 'Catatan'];
+          const rows = buildExportRows();
+          const csvLines = [headers, ...rows].map(row =>
+            row.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(',')
+          ).join('\r\n');
+          const blob = new Blob(['\uFEFF' + csvLines], { type: 'text/csv;charset=utf-8;' });
+          const folderTag = state.activeFolderId === 'all' ? 'semua_resit' : getFolderById(state.activeFolderId).name.toLowerCase().replace(/\s+/g, '_');
+          triggerDownload(blob, `ArtzScanner_${folderTag}.csv`);
+          showToast('Fail CSV berjaya dimuat turun! Sedia diimport ke Google Sheets.');
+        });
+      }
+
+      function exportExcelXLS() {
+        runProgressAnimation('Menjana fail Excel (.xls)...', 750, () => {
+          const headers = ['No', 'Folder', 'Jenis', 'Bank / Bayaran', 'Nama Kedai', 'Jumlah (RM)', 'Masa', 'Hari', 'Tarikh', 'Bulan', 'Tahun', 'AI Enhance', 'Catatan'];
+          const rows = buildExportRows();
+          const list = getFilteredReceipts();
+          const net = list.reduce((s, r) => s + (r.flow === 'in' ? Number(r.amount || 0) : -Number(r.amount || 0)), 0);
+          const esc = v => String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+          let xml = `<?xml version="1.0" encoding="UTF-8"?>
+<?mso-application progid="Excel.Sheet"?>
+<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet"
+ xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">
+ <Styles>
+  <Style ss:ID="hdr"><Font ss:Bold="1" ss:Color="#FFFFFF"/><Interior ss:Color="#059669" ss:Pattern="Solid"/></Style>
+  <Style ss:ID="tot"><Font ss:Bold="1"/><Interior ss:Color="#ECFDF5" ss:Pattern="Solid"/></Style>
+ </Styles>
+ <Worksheet ss:Name="Rekod Resit">
+  <Table>
+   <Row>${headers.map(h => `<Cell ss:StyleID="hdr"><Data ss:Type="String">${esc(h)}</Data></Cell>`).join('')}</Row>
+   ${rows.map(r => `<Row>${r.map((c, idx) => `<Cell><Data ss:Type="${idx === 0 || idx === 5 ? 'Number' : 'String'}">${esc(c)}</Data></Cell>`).join('')}</Row>`).join('')}
+   <Row>
+    <Cell ss:StyleID="tot"><Data ss:Type="String"></Data></Cell>
+    <Cell ss:StyleID="tot"><Data ss:Type="String"></Data></Cell>
+    <Cell ss:StyleID="tot"><Data ss:Type="String"></Data></Cell>
+    <Cell ss:StyleID="tot"><Data ss:Type="String"></Data></Cell>
+    <Cell ss:StyleID="tot"><Data ss:Type="String">BAKI BERSIH (RM)</Data></Cell>
+    <Cell ss:StyleID="tot"><Data ss:Type="Number">${net.toFixed(2)}</Data></Cell>
+   </Row>
+  </Table>
+ </Worksheet>
+</Workbook>`;
+
+          const blob = new Blob([xml], { type: 'application/vnd.ms-excel;charset=utf-8;' });
+          const folderTag = state.activeFolderId === 'all' ? 'semua_resit' : getFolderById(state.activeFolderId).name.toLowerCase().replace(/\s+/g, '_');
+          triggerDownload(blob, `ArtzScanner_${folderTag}.xls`);
+          showToast('Fail Excel (.xls) berjaya dimuat turun!');
+        });
+      }
+
+      function copyForGoogleSheets() {
+        const headers = ['No', 'Folder', 'Jenis', 'Bank / Bayaran', 'Nama Kedai', 'Jumlah (RM)', 'Masa', 'Hari', 'Tarikh', 'Bulan', 'Tahun', 'AI Enhance', 'Catatan'];
+        const rows = buildExportRows();
+        const tsv = [headers, ...rows].map(r => r.join('\t')).join('\n');
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(tsv).then(() => {
+            showToast('Jadual disalin! Buka Google Sheets dan tekan Ctrl+V.');
+          }).catch(() => fallbackCopy(tsv));
+        } else {
+          fallbackCopy(tsv);
+        }
+      }
+
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('Jadual disalin! Buka Google Sheets dan tekan Ctrl+V.');
+        } catch (e) {
+          showToast('Gagal menyalin ke papan keratan.', 'error');
+        }
+        ta.remove();
+      }
+
+      // === AI IMAGE ENHANCER & DEMO FADED RECEIPT GENERATOR ===
+      function createFadedDemoReceipt(type) {
+        const demos = {
+          petronas: {
+            merchant: 'PETRONAS Bandar Baru Bangi',
+            amount: '65.00',
+            folderId: 'f-petrol',
+            dateStr: '2026-12-30',
+            timeStr: '09:15',
+            notes: 'PRIMAX 95 • 31.71L • Pam 02 • Resit Terma Pudar',
+            lines: [
+              'PETRONAS DAGANGAN BHD',
+              'STESEN BANDAR BARU BANGI',
+              'TEL: 03-8925 4410',
+              '--------------------------------',
+              'TARIKH : 30/12/2026 (RABU)',
+              'MASA   : 09:15 AM',
+              'NO RESIT: #PT-88421',
+              '--------------------------------',
+              'PRIMAX 95 (PAM 02)',
+              '31.71 L  x  RM 2.05      65.00',
+              '--------------------------------',
+              'JUMLAH TUNAI/KAD :    RM 65.00',
+              'TERIMA KASIH & SELAMAT JALAN'
+            ]
+          },
+          speedmart: {
+            merchant: '99 SPEEDMART Seksyen 13',
+            amount: '38.45',
+            folderId: 'f-bisnes',
+            dateStr: '2026-12-28',
+            timeStr: '18:24',
+            notes: 'Barangan harian & stok pantry pejabat',
+            lines: [
+              '99 SPEED MART SDN BHD',
+              'CAWANGAN SEKSYEN 13 SHAH ALAM',
+              '--------------------------------',
+              'TARIKH : 28/12/2026 (ISNIN)',
+              'MASA   : 06:24 PM',
+              'INV NO : SM-2026-9914',
+              '--------------------------------',
+              'AIR MINERAL 1.5L x6       9.90',
+              'KOPI 3-IN-1 PEK          14.50',
+              'TISU KOTAK 4x100          8.95',
+              'BISKUT KRIM               5.10',
+              '--------------------------------',
+              'JUMLAH BAYARAN   :    RM 38.45',
+              'SIMPAN RESIT UNTUK RUJUKAN'
+            ]
+          },
+          kopi: {
+            merchant: 'ZUS COFFEE IOI City Mall',
+            amount: '21.90',
+            folderId: 'f-makan',
+            dateStr: '2026-12-26',
+            timeStr: '14:05',
+            notes: 'Iced CEO Latte + Butter Croissant',
+            lines: [
+              'ZUSPRESSO (M) SDN BHD',
+              'IOI CITY MALL PUTRAJAYA',
+              '--------------------------------',
+              'TARIKH : 26/12/2026 (SABTU)',
+              'MASA   : 02:05 PM',
+              'ORDER  : #ZUS-4092',
+              '--------------------------------',
+              '1x ICED CEO LATTE        11.90',
+              '1x BUTTER CROISSANT      10.00',
+              '--------------------------------',
+              'SUBTOTAL                 21.90',
+              'JUMLAH (RM)      :    RM 21.90',
+              'A NECESSITY, NOT A LUXURY'
+            ]
+          }
+        };
+
+        const info = demos[type] || demos.petronas;
+        activeDemoMeta = info;
+
+        const c = document.createElement('canvas');
+        c.width = 420;
+        c.height = 500;
+        const ctx = c.getContext('2d');
+
+        // Aged yellowish thermal paper gradient
+        const grad = ctx.createLinearGradient(0, 0, 420, 500);
+        grad.addColorStop(0, '#ebe6d6');
+        grad.addColorStop(0.5, '#e4dec9');
+        grad.addColorStop(1, '#dfd6be');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, c.width, c.height);
+
+        // Paper noise
+        for (let i = 0; i < 4200; i++) {
+          const x = Math.random() * c.width;
+          const y = Math.random() * c.height;
+          ctx.fillStyle = Math.random() > 0.5 ? 'rgba(140,125,95,0.12)' : 'rgba(255,255,255,0.18)';
+          ctx.fillRect(x, y, 2, 2);
+        }
+
+        // Very faded thermal ink text (low contrast!)
+        ctx.font = '600 15px monospace';
+        info.lines.forEach((line, idx) => {
+          // Simulate uneven thermal fade
+          const alpha = idx === 0 || idx === info.lines.length - 2 ? 0.34 : 0.24 + (idx % 3) * 0.04;
+          ctx.fillStyle = `rgba(92, 86, 74, ${alpha})`;
+          ctx.fillText(line, 26, 48 + idx * 32);
+        });
+
+        // Slight shadow wash across middle
+        const shadow = ctx.createRadialGradient(210, 260, 40, 210, 260, 240);
+        shadow.addColorStop(0, 'rgba(195,185,160,0.22)');
+        shadow.addColorStop(1, 'rgba(120,110,90,0.18)');
+        ctx.fillStyle = shadow;
+        ctx.fillRect(0, 0, c.width, c.height);
+
+        loadSourceCanvas(c);
+        showToast('Resit pudar dimuatkan! Klik "AI Enhance Resit Pudar" untuk pulihkan teks.', 'info');
+      }
+
+      function loadSourceCanvas(sourceCanvas) {
+        originalImageBitmap = sourceCanvas;
+        document.getElementById('upload-placeholder').classList.add('hidden');
+        document.getElementById('compare-wrapper').classList.remove('hidden');
+
+        const origC = document.getElementById('original-canvas');
+        const enhC = document.getElementById('enhanced-canvas');
+        origC.width = sourceCanvas.width;
+        origC.height = sourceCanvas.height;
+        enhC.width = sourceCanvas.width;
+        enhC.height = sourceCanvas.height;
+
+        origC.getContext('2d').drawImage(sourceCanvas, 0, 0);
+        applyEnhancement();
+      }
+
+      function applyEnhancement() {
+        if (!originalImageBitmap) return;
+        const ink = Number(document.getElementById('ctrl-ink').value);
+        const contrast = Number(document.getElementById('ctrl-contrast').value);
+        const whiten = Number(document.getElementById('ctrl-whiten').value);
+        const sharp = Number(document.getElementById('ctrl-sharp').value);
+
+        document.getElementById('val-ink').textContent = ink + '%';
+        document.getElementById('val-contrast').textContent = contrast + '%';
+        document.getElementById('val-whiten').textContent = whiten + '%';
+        document.getElementById('val-sharp').textContent = sharp + '%';
+
+        const w = originalImageBitmap.width;
+        const h = originalImageBitmap.height;
+        const enhC = document.getElementById('enhanced-canvas');
+        const ctx = enhC.getContext('2d', { willReadFrequently: true });
+        ctx.drawImage(originalImageBitmap, 0, 0);
+
+        if (ink === 0 && contrast === 0 && whiten === 0 && sharp === 0) return;
+
+        const imgData = ctx.getImageData(0, 0, w, h);
+        const d = imgData.data;
+
+        // Compute mean luminance for adaptive ink recovery
+        let sumL = 0;
+        const totalPx = w * h;
+        for (let i = 0; i < d.length; i += 4) {
+          sumL += 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+        }
+        const meanL = sumL / totalPx;
+
+        const cFactor = 1 + (contrast / 100) * 3.2;
+        const inkBoost = ink / 100;
+        const whiteBoost = whiten / 100;
+
+        for (let i = 0; i < d.length; i += 4) {
+          let r = d[i], g = d[i + 1], b = d[i + 2];
+          let lum = 0.299 * r + 0.587 * g + 0.114 * b;
+
+          // Blend toward clean grayscale as ink/whiten increases
+          const desat = Math.min(1, (inkBoost + whiteBoost) * 0.85);
+          r = r * (1 - desat) + lum * desat;
+          g = g * (1 - desat) + lum * desat;
+          b = b * (1 - desat) + lum * desat;
+
+          // Adaptive background whitening & dark-ink pull
+          const threshold = meanL - 6;
+          if (lum < threshold && inkBoost > 0) {
+            const pull = (threshold - lum) * (1 + inkBoost * 5.5);
+            r -= pull; g -= pull; b -= pull;
+          } else if (lum >= threshold && whiteBoost > 0) {
+            const push = (255 - lum) * whiteBoost * 0.92;
+            r += push; g += push; b += push;
+          }
+
+          // Contrast around midpoint
+          r = (r - 128) * cFactor + 128;
+          g = (g - 128) * cFactor + 128;
+          b = (b - 128) * cFactor + 128;
+
+          d[i] = Math.max(0, Math.min(255, r));
+          d[i + 1] = Math.max(0, Math.min(255, g));
+          d[i + 2] = Math.max(0, Math.min(255, b));
+        }
+
+        // Unsharp / edge sharpen pass
+        if (sharp > 0) {
+          const copy = new Uint8ClampedArray(d);
+          const amt = (sharp / 100) * 1.4;
+          for (let y = 1; y < h - 1; y++) {
+            for (let x = 1; x < w - 1; x++) {
+              const idx = (y * w + x) * 4;
+              for (let ch = 0; ch < 3; ch++) {
+                const center = copy[idx + ch] * 5;
+                const neighbors =
+                  copy[idx - 4 + ch] +
+                  copy[idx + 4 + ch] +
+                  copy[idx - w * 4 + ch] +
+                  copy[idx + w * 4 + ch];
+                const sharpened = copy[idx + ch] + amt * (center - neighbors - copy[idx + ch]);
+                d[idx + ch] = Math.max(0, Math.min(255, sharpened));
+              }
+            }
+          }
+        }
+
+        ctx.putImageData(imgData, 0, 0);
+      }
+
+      function updateFormDatePreview() {
+        const dateVal = document.getElementById('f-date').value || '2026-12-30';
+        const p = parseDateParts(dateVal);
+        document.getElementById('preview-hari').textContent = p.hari;
+        document.getElementById('preview-tarikh').textContent = p.tarikh;
+        document.getElementById('preview-bulan').textContent = p.bulan;
+        document.getElementById('preview-tahun').textContent = p.tahun;
+      }
+
+      function enterApp() {
+        document.getElementById('login-view').classList.add('hidden');
+        document.getElementById('app-view').classList.remove('hidden');
+
+        const initial = (state.user.name || 'U').trim().charAt(0).toUpperCase();
+        document.getElementById('user-avatar').textContent = initial;
+        document.getElementById('user-email-short').textContent = state.user.email;
+        document.getElementById('dropdown-name').textContent = state.user.name;
+        document.getElementById('dropdown-email').textContent = state.user.email;
+        document.getElementById('last-sync-text').textContent = state.lastSync;
+
+        populateFilterDropdowns();
+        renderBankSelects();
+        renderFolders();
+        renderReceipts();
+        switchTab(state.activeTab);
+        updateLiveClock();
+        maybeShowA2HSReminder();
+      }
+
+      // === EVENT LISTENERS ===
+      document.getElementById('login-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const email = document.getElementById('login-email').value.trim();
+        const name = document.getElementById('login-name').value.trim();
+        if (!email) return;
+        state.user = { email, name: name || email.split('@')[0] };
+        const now = new Date();
+        state.lastSync = `${now.getDate()} ${BULAN_MY[now.getMonth()].slice(0, 3)} ${now.getFullYear()}, ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+        saveState();
+        enterApp();
+        showToast(`Berjaya log masuk sebagai ${email}`);
+      });
+
+      document.getElementById('account-btn').addEventListener('click', () => {
+        document.getElementById('account-dropdown').classList.toggle('hidden');
+      });
+
+      document.addEventListener('click', e => {
+        const dd = document.getElementById('account-dropdown');
+        const btn = document.getElementById('account-btn');
+        if (dd && !dd.classList.contains('hidden') && !dd.contains(e.target) && !btn.contains(e.target)) {
+          dd.classList.add('hidden');
+        }
+      });
+
+      document.getElementById('logout-btn').addEventListener('click', () => {
+        state.user = null;
+        saveState();
+        document.getElementById('account-dropdown').classList.add('hidden');
+        document.getElementById('app-view').classList.add('hidden');
+        document.getElementById('login-view').classList.remove('hidden');
+        showToast('Anda telah log keluar.', 'info');
+      });
+
+      // Mobile drawer
+      function toggleDrawer(open) {
+        document.getElementById('sidebar').classList.toggle('-translate-x-full', !open);
+        document.getElementById('drawer-backdrop').classList.toggle('hidden', !open);
+      }
+      document.getElementById('mobile-menu-btn').addEventListener('click', () => toggleDrawer(true));
+      document.getElementById('close-drawer-btn').addEventListener('click', () => toggleDrawer(false));
+      document.getElementById('drawer-backdrop').addEventListener('click', () => toggleDrawer(false));
+
+      // Tabs
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+      document.getElementById('quick-scan-header-btn').addEventListener('click', () => switchTab('scanner'));
+      document.getElementById('add-manual-btn').addEventListener('click', () => switchTab('scanner'));
+
+      // Folder switching via delegation
+      document.getElementById('folder-list').addEventListener('click', e => {
+        const btn = e.target.closest('.folder-item');
+        if (!btn) return;
+        state.activeFolderId = btn.dataset.folder;
+        renderFolders();
+        renderReceipts();
+        toggleDrawer(false);
+      });
+
+      // Filters
+      document.getElementById('filter-search').addEventListener('input', e => {
+        state.filters.search = e.target.value;
+        renderReceipts();
+      });
+      document.getElementById('filter-year').addEventListener('change', e => {
+        state.filters.year = e.target.value;
+        renderReceipts();
+      });
+      document.getElementById('filter-month').addEventListener('change', e => {
+        state.filters.month = e.target.value;
+        renderReceipts();
+      });
+      document.getElementById('filter-day').addEventListener('change', e => {
+        state.filters.day = e.target.value;
+        renderReceipts();
+      });
+
+      // Sync button
+      document.getElementById('header-sync-btn').addEventListener('click', () => {
+        const icon = document.getElementById('header-sync-icon');
+        const lbl = document.getElementById('header-sync-label');
+        icon.classList.add('animate-spin');
+        lbl.textContent = 'Menyegerak...';
+        runProgressAnimation('Menyegerak data ke Google Sheet...', 850, () => {
+          icon.classList.remove('animate-spin');
+          lbl.textContent = 'Segerak Sheet';
+          const now = new Date();
+          state.lastSync = `${now.getDate()} ${BULAN_MY[now.getMonth()].slice(0, 3)} ${now.getFullYear()}, ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+          document.getElementById('last-sync-text').textContent = state.lastSync;
+          saveState();
+          showToast(`Data disegerakkan untuk ${state.user ? state.user.email : 'akaun anda'}.`);
+        });
+      });
+
+      // Export triggers
+      document.getElementById('sidebar-export-xls').addEventListener('click', exportExcelXLS);
+      document.getElementById('sidebar-export-csv').addEventListener('click', exportCSV);
+      document.getElementById('sheet-xls-btn').addEventListener('click', exportExcelXLS);
+      document.getElementById('sheet-csv-btn').addEventListener('click', exportCSV);
+      document.getElementById('sheet-copy-btn').addEventListener('click', copyForGoogleSheets);
+
+      // Create Folder Modal
+      const folderModal = document.getElementById('folder-modal');
+      document.getElementById('open-folder-modal-btn').addEventListener('click', () => {
+        document.getElementById('new-folder-name').value = '';
+        folderModal.classList.remove('hidden');
+      });
+      document.getElementById('close-folder-modal').addEventListener('click', () => folderModal.classList.add('hidden'));
+      document.getElementById('cancel-folder-modal').addEventListener('click', () => folderModal.classList.add('hidden'));
+
+      document.getElementById('color-picker').addEventListener('click', e => {
+        const dot = e.target.closest('.color-dot');
+        if (!dot) return;
+        selectedNewFolderColor = dot.dataset.color;
+        document.querySelectorAll('.color-dot').forEach(d => {
+          d.classList.remove('ring-2', 'ring-offset-2', 'ring-emerald-600', 'ring-slate-800');
+        });
+        dot.classList.add('ring-2', 'ring-offset-2', 'ring-slate-800');
+      });
+
+      document.getElementById('folder-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const name = document.getElementById('new-folder-name').value.trim();
+        if (!name) return;
+        const newFolder = { id: 'f-' + Date.now(), name, color: selectedNewFolderColor };
+        state.folders.push(newFolder);
+        state.activeFolderId = newFolder.id;
+        saveState();
+        renderFolders();
+        renderReceipts();
+        folderModal.classList.add('hidden');
+        showToast(`Folder "${name}" berjaya dicipta!`);
+      });
+
+      // Receipt Table Actions (View & Delete)
+      document.getElementById('receipt-table-body').addEventListener('click', e => {
+        const viewBtn = e.target.closest('.view-receipt-btn');
+        if (viewBtn) {
+          const r = state.receipts.find(x => x.id === viewBtn.dataset.view);
+          if (!r) return;
+          const p = parseDateParts(r.dateStr);
+          const f = getFolderById(r.folderId);
+          document.getElementById('detail-merchant').textContent = r.merchant;
+          document.getElementById('detail-datetime').textContent = `${p.hari}, ${p.tarikh} ${p.bulan} ${p.tahun} • ${formatTime12(r.timeStr)}`;
+          document.getElementById('detail-amount').textContent = (r.flow === 'in' ? '+ ' : '- ') + formatRM(r.amount);
+          document.getElementById('detail-folder').textContent = f.name;
+          document.getElementById('detail-bank').textContent = r.bank || 'Maybank';
+          document.getElementById('detail-flow').textContent = r.flow === 'in' ? 'Duit Masuk (Pendapatan)' : 'Duit Keluar (Perbelanjaan)';
+          document.getElementById('detail-full-date').textContent = `Masa: ${formatTime12(r.timeStr)} | Hari: ${p.hari} | Tarikh: ${p.tarikh} | Bulan: ${p.bulan} | Tahun: ${p.tahun}`;
+          document.getElementById('detail-notes').textContent = r.notes || 'Tiada catatan tambahan.';
+          const imgWrap = document.getElementById('detail-image-wrap');
+          const imgEl = document.getElementById('detail-image');
+          if (r.imageData) {
+            imgEl.src = r.imageData;
+            imgWrap.classList.remove('hidden');
+          } else {
+            imgWrap.classList.add('hidden');
+          }
+          document.getElementById('detail-modal').classList.remove('hidden');
+          return;
+        }
+
+        const delBtn = e.target.closest('.delete-receipt-btn');
+        if (delBtn) {
+          const r = state.receipts.find(x => x.id === delBtn.dataset.delete);
+          if (!r) return;
+          pendingDeleteId = r.id;
+          document.getElementById('confirm-msg').textContent = `Padam resit "${r.merchant}" (${formatRM(r.amount)}) daripada rekod anda?`;
+          document.getElementById('confirm-modal').classList.remove('hidden');
+        }
+      });
+
+      document.getElementById('close-detail-modal').addEventListener('click', () => document.getElementById('detail-modal').classList.add('hidden'));
+      document.getElementById('close-detail-btn').addEventListener('click', () => document.getElementById('detail-modal').classList.add('hidden'));
+      document.getElementById('confirm-cancel').addEventListener('click', () => {
+        pendingDeleteId = null;
+        document.getElementById('confirm-modal').classList.add('hidden');
+      });
+      document.getElementById('confirm-ok').addEventListener('click', () => {
+        if (pendingDeleteId) {
+          state.receipts = state.receipts.filter(r => r.id !== pendingDeleteId);
+          pendingDeleteId = null;
+          saveState();
+          populateFilterDropdowns();
+          renderFolders();
+          renderReceipts();
+          showToast('Resit telah dipadam.', 'info');
+        }
+        document.getElementById('confirm-modal').classList.add('hidden');
+      });
+
+      // === SCANNER & ENHANCER EVENTS ===
+      document.querySelectorAll('.demo-receipt-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.getElementById('ctrl-ink').value = 0;
+          document.getElementById('ctrl-contrast').value = 0;
+          document.getElementById('ctrl-whiten').value = 0;
+          document.getElementById('ctrl-sharp').value = 0;
+          createFadedDemoReceipt(btn.dataset.demo);
+        });
+      });
+
+      document.getElementById('receipt-file-input').addEventListener('change', e => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        activeDemoMeta = null;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          const img = new Image();
+          img.onload = () => {
+            const maxW = 720;
+            const scale = img.width > maxW ? maxW / img.width : 1;
+            const c = document.createElement('canvas');
+            c.width = Math.round(img.width * scale);
+            c.height = Math.round(img.height * scale);
+            c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+            document.getElementById('ctrl-ink').value = 0;
+            document.getElementById('ctrl-contrast').value = 0;
+            document.getElementById('ctrl-whiten').value = 0;
+            document.getElementById('ctrl-sharp').value = 0;
+            loadSourceCanvas(c);
+            showToast('Gambar resit berjaya dimuat naik!');
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+
+      document.getElementById('compare-range').addEventListener('input', e => {
+        const v = e.target.value;
+        document.getElementById('compare-pct').textContent = v + '%';
+        document.getElementById('original-clip').style.clipPath = `inset(0 ${100 - v}% 0 0)`;
+        document.getElementById('split-line').style.left = v + '%';
+      });
+
+      ['ctrl-ink', 'ctrl-contrast', 'ctrl-whiten', 'ctrl-sharp'].forEach(id => {
+        document.getElementById(id).addEventListener('input', applyEnhancement);
+      });
+
+      document.getElementById('ai-auto-enhance-btn').addEventListener('click', () => {
+        if (!originalImageBitmap) {
+          createFadedDemoReceipt('petronas');
+        }
+        runProgressAnimation('AI sedang memulihkan teks resit pudar...', 700, () => {
+          document.getElementById('ctrl-ink').value = 82;
+          document.getElementById('ctrl-contrast').value = 68;
+          document.getElementById('ctrl-whiten').value = 78;
+          document.getElementById('ctrl-sharp').value = 65;
+          applyEnhancement();
+          document.getElementById('f-ai-enhanced').checked = true;
+          document.getElementById('ai-status-pill').textContent = 'AI Enhanced Aktif';
+          document.getElementById('ai-status-pill').className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200';
+          showToast('AI Enhance berjaya memulihkan teks resit pudar!');
+        });
+      });
+
+      document.getElementById('reset-enhance-btn').addEventListener('click', () => {
+        document.getElementById('ctrl-ink').value = 0;
+        document.getElementById('ctrl-contrast').value = 0;
+        document.getElementById('ctrl-whiten').value = 0;
+        document.getElementById('ctrl-sharp').value = 0;
+        applyEnhancement();
+        showToast('Tetapan gambar diset semula.', 'info');
+      });
+
+      document.getElementById('ai-scan-extract-btn').addEventListener('click', () => {
+        if (!originalImageBitmap) {
+          createFadedDemoReceipt('petronas');
+        }
+        const laser = document.getElementById('scan-laser');
+        const pill = document.getElementById('ai-status-pill');
+        laser.classList.remove('hidden');
+        pill.textContent = 'AI sedang mengimbas...';
+        runProgressAnimation('Mengimbas & mengekstrak butiran resit dengan AI...', 1050);
+        pill.className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-blue-50 text-blue-700 border border-blue-200';
+
+        // Auto-enhance slightly if still untouched so scan feels smart
+        if (Number(document.getElementById('ctrl-ink').value) === 0) {
+          document.getElementById('ctrl-ink').value = 82;
+          document.getElementById('ctrl-contrast').value = 68;
+          document.getElementById('ctrl-whiten').value = 78;
+          document.getElementById('ctrl-sharp').value = 65;
+          applyEnhancement();
+        }
+
+        setTimeout(() => {
+          laser.classList.add('hidden');
+          const now = new Date();
+          const todayStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+          const timeNow = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+
+          if (activeDemoMeta) {
+            document.getElementById('f-merchant').value = activeDemoMeta.merchant;
+            document.getElementById('f-amount').value = activeDemoMeta.amount;
+            if (state.folders.some(f => f.id === activeDemoMeta.folderId)) {
+              document.getElementById('f-folder').value = activeDemoMeta.folderId;
+            }
+            document.getElementById('f-date').value = activeDemoMeta.dateStr;
+            document.getElementById('f-time').value = activeDemoMeta.timeStr;
+            document.getElementById('f-notes').value = activeDemoMeta.notes;
+          } else {
+            // For custom user uploads, pre-fill timestamp & prompt user to verify merchant/amount
+            if (!document.getElementById('f-merchant').value) {
+              document.getElementById('f-merchant').value = 'Resit Imbasan AI';
+            }
+            if (!document.getElementById('f-amount').value) {
+              document.getElementById('f-amount').value = '25.00';
+            }
+            document.getElementById('f-date').value = todayStr;
+            document.getElementById('f-time').value = timeNow;
+            if (!document.getElementById('f-notes').value) {
+              document.getElementById('f-notes').value = 'Diimbas & dipertingkat AI — sila semak jumlah';
+            }
+          }
+
+          document.getElementById('f-ai-enhanced').checked = true;
+          updateFormDatePreview();
+          pill.textContent = 'Ekstrak Selesai';
+          pill.className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200';
+          showToast('Maklumat resit berjaya diekstrak! Semak dan klik Simpan.');
+        }, 1100);
+      });
+
+      document.getElementById('f-date').addEventListener('change', updateFormDatePreview);
+
+      document.getElementById('receipt-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const merchant = document.getElementById('f-merchant').value.trim();
+        const amount = parseFloat(document.getElementById('f-amount').value);
+        const folderId = document.getElementById('f-folder').value;
+        const bank = document.getElementById('f-bank').value || 'Maybank';
+        const flow = document.getElementById('f-flow').value || 'out';
+        const dateStr = document.getElementById('f-date').value;
+        const timeStr = document.getElementById('f-time').value;
+        const notes = document.getElementById('f-notes').value.trim();
+        const aiEnhanced = document.getElementById('f-ai-enhanced').checked;
+
+        if (!merchant || isNaN(amount)) return;
+
+        let imageData = '';
+        if (originalImageBitmap) {
+          try {
+            imageData = document.getElementById('enhanced-canvas').toDataURL('image/jpeg', 0.78);
+          } catch (err) {
+            imageData = '';
+          }
+        }
+
+        runProgressAnimation('Menyimpan resit ke folder & mengemas kini laporan...', 650, () => {
+          state.receipts.unshift({
+            id: 'r-' + Date.now(),
+            folderId,
+            bank,
+            flow,
+            merchant,
+            amount,
+            dateStr,
+            timeStr,
+            notes,
+            aiEnhanced,
+            imageData
+          });
+
+          saveState();
+          populateFilterDropdowns();
+          renderFolders();
+          renderReceipts();
+
+          document.getElementById('f-merchant').value = '';
+          document.getElementById('f-amount').value = '';
+          document.getElementById('f-notes').value = '';
+          stopLiveCamera();
+          switchTab('receipts');
+          const flowTag = flow === 'in' ? 'Duit Masuk' : 'Duit Keluar';
+          if (notiSettings.saveAlerts) {
+            pushNotification('Resit Disimpan', `${flowTag} ${formatRM(amount)} (${bank}) — ${merchant} disimpan ke ${getFolderById(folderId).name}.`);
+          } else {
+            showToast(`Resit "${merchant}" disimpan ke folder ${getFolderById(folderId).name}!`);
+          }
+        });
+      });
+
+      // === PWA MANIFEST & ANDROID ADD TO HOME SCREEN ===
+      let deferredInstallPrompt = null;
+      (function injectWebManifest() {
+        try {
+          const svgIcon = "data:image/svg+xml," + encodeURIComponent(
+            '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="40" fill="#059669"/><path d="M50 44h92v104l-15-10-15 10-16-10-16 10-15-10-15 10V44z" fill="#ffffff"/><path d="M68 74h56M68 96h56M68 118h34" stroke="#059669" stroke-width="9" stroke-linecap="round"/></svg>'
+          );
+          const manifest = {
+            name: 'Artz Scanner — Penjejak Resit Pintar',
+            short_name: 'Artz Scanner',
+            description: 'Penjejak resit dengan imbasan kamera, AI Enhance resit pudar & eksport Excel/Google Sheets.',
+            start_url: '.',
+            display: 'standalone',
+            background_color: '#f8fafc',
+            theme_color: '#059669',
+            icons: [
+              { src: svgIcon, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
+              { src: svgIcon, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
+            ]
+          };
+          const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+          const link = document.createElement('link');
+          link.rel = 'manifest';
+          link.href = URL.createObjectURL(blob);
+          document.head.appendChild(link);
+        } catch (e) {
+          // Ignore manifest creation issues
+        }
+      })();
+
+      window.addEventListener('beforeinstallprompt', e => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        const box = document.getElementById('pwa-native-install-box');
+        if (box) box.classList.remove('hidden');
+      });
+
+      const installModal = document.getElementById('install-modal');
+      document.getElementById('install-pwa-btn').addEventListener('click', () => {
+        installModal.classList.remove('hidden');
+      });
+      document.getElementById('close-install-modal').addEventListener('click', () => installModal.classList.add('hidden'));
+      document.getElementById('done-install-modal').addEventListener('click', () => installModal.classList.add('hidden'));
+      document.getElementById('trigger-native-install').addEventListener('click', () => {
+        if (!deferredInstallPrompt) return;
+        deferredInstallPrompt.prompt();
+        deferredInstallPrompt.userChoice.then(choice => {
+          if (choice && choice.outcome === 'accepted') {
+            showToast('Artz Scanner sedang dipasang ke skrin utama Android!');
+            installModal.classList.add('hidden');
+          }
+          deferredInstallPrompt = null;
+        });
+      });
+
+      // === INSTALL MODAL TABS (PHONE vs PC) ===
+      document.querySelectorAll('.install-guide-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const isPhone = btn.dataset.guideTab === 'phone';
+          document.getElementById('guide-panel-phone').classList.toggle('hidden', !isPhone);
+          document.getElementById('guide-panel-pc').classList.toggle('hidden', isPhone);
+          document.querySelectorAll('.install-guide-tab').forEach(b => {
+            const active = b.dataset.guideTab === btn.dataset.guideTab;
+            b.className = `install-guide-tab py-1.5 px-3 rounded-lg text-xs font-bold transition ${
+              active ? 'bg-white text-emerald-700 shadow-sm' : 'text-slate-600 hover:text-slate-900'
+            }`;
+          });
+        });
+      });
+
+      // === NOTIFICATION SYSTEM ===
+      let notiSettings = { saveAlerts: true, dailyReminder: true, dailyTime: '20:00', a2hsReminder: true };
+      let notiLog = [
+        { id: 'n-1', title: 'Peringatan Add Home Screen', body: 'Pasang Artz Scanner ke Skrin Utama Fon atau Desktop PC anda untuk akses pantas.', time: '09:55', unread: true }
+      ];
+      let lastDailyNotiDate = '';
+
+      function loadNotiData() {
+        try {
+          const raw = localStorage.getItem('artz_scanner_noti_v1');
+          if (raw) {
+            const p = JSON.parse(raw);
+            if (p.settings) notiSettings = Object.assign(notiSettings, p.settings);
+            if (Array.isArray(p.log)) notiLog = p.log;
+          }
+        } catch (e) {}
+      }
+
+      function saveNotiData() {
+        try {
+          localStorage.setItem('artz_scanner_noti_v1', JSON.stringify({ settings: notiSettings, log: notiLog.slice(0, 25) }));
+        } catch (e) {}
+      }
+
+      function updateNotiPermUI() {
+        const statusEl = document.getElementById('noti-perm-status');
+        const btn = document.getElementById('enable-noti-perm-btn');
+        if (!('Notification' in window)) {
+          statusEl.textContent = 'Status: Mod notifikasi dalam aplikasi aktif';
+          btn.classList.add('hidden');
+          return;
+        }
+        const perm = Notification.permission;
+        if (perm === 'granted') {
+          statusEl.textContent = 'Status: Aktif (Notifikasi Android/Pelayar dibenarkan)';
+          btn.textContent = 'Aktif';
+          btn.disabled = true;
+          btn.classList.add('opacity-60');
+        } else if (perm === 'denied') {
+          statusEl.textContent = 'Status: Disekat pelayar (Guna noti dalam apl)';
+          btn.textContent = 'Disekat';
+          btn.disabled = true;
+          btn.classList.add('opacity-60');
+        } else {
+          statusEl.textContent = 'Status: Belum diaktifkan';
+          btn.textContent = 'Aktifkan';
+          btn.disabled = false;
+          btn.classList.remove('opacity-60');
+        }
+      }
+
+      function renderNotiLog() {
+        const unread = notiLog.filter(n => n.unread).length;
+        const badge = document.getElementById('noti-badge');
+        badge.textContent = String(unread);
+        badge.classList.toggle('hidden', unread === 0);
+
+        const list = document.getElementById('noti-log-list');
+        if (!notiLog.length) {
+          list.innerHTML = '<p class="text-xs text-slate-400 text-center py-4">Tiada notifikasi lagi.</p>';
+          return;
+        }
+        list.innerHTML = notiLog.map(n => `
+          <div class="p-3 rounded-xl border ${n.unread ? 'bg-emerald-50/60 border-emerald-200' : 'bg-slate-50 border-slate-100'}">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-slate-900">${n.title}</span>
+              <span class="text-[10px] font-medium text-slate-400">${n.time}</span>
+            </div>
+            <p class="text-[11px] text-slate-600 mt-0.5">${n.body}</p>
+          </div>
+        `).join('');
+      }
+
+      function pushNotification(title, body) {
+        const now = new Date();
+        const t = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+        notiLog.unshift({ id: 'n-' + Date.now(), title, body, time: t, unread: true });
+        saveNotiData();
+        renderNotiLog();
+        showToast(`🔔 ${title}: ${body}`, 'info');
+        try {
+          if ('Notification' in window && Notification.permission === 'granted') {
+            new Notification(title, { body });
+          }
+        } catch (e) {}
+      }
+
+      const notiModal = document.getElementById('noti-modal');
+      document.getElementById('noti-btn').addEventListener('click', () => {
+        updateNotiPermUI();
+        renderNotiLog();
+        notiModal.classList.remove('hidden');
+      });
+      document.getElementById('close-noti-modal').addEventListener('click', () => notiModal.classList.add('hidden'));
+
+      document.getElementById('enable-noti-perm-btn').addEventListener('click', () => {
+        if (!('Notification' in window)) {
+          showToast('Notifikasi dalam aplikasi sudah aktif!', 'info');
+          return;
+        }
+        try {
+          Notification.requestPermission().then(res => {
+            updateNotiPermUI();
+            if (res === 'granted') {
+              pushNotification('Artz Scanner', 'Notifikasi Android & pelayar berjaya diaktifkan!');
+            } else {
+              showToast('Notifikasi dalam aplikasi tetap aktif untuk anda.', 'info');
+            }
+          });
+        } catch (e) {
+          showToast('Mod notifikasi dalam aplikasi digunakan.', 'info');
+        }
+      });
+
+      document.getElementById('noti-toggle-a2hs').addEventListener('change', e => {
+        notiSettings.a2hsReminder = e.target.checked;
+        saveNotiData();
+        if (notiSettings.a2hsReminder) {
+          document.getElementById('a2hs-reminder-banner').classList.remove('hidden');
+        } else {
+          document.getElementById('a2hs-reminder-banner').classList.add('hidden');
+        }
+      });
+
+      document.getElementById('noti-toggle-save').addEventListener('change', e => {
+        notiSettings.saveAlerts = e.target.checked;
+        saveNotiData();
+      });
+
+      // Floating Add Home Screen Reminder Banner controls
+      let a2hsDismissedThisSession = false;
+      function maybeShowA2HSReminder() {
+        const isStandalone = window.matchMedia && window.matchMedia('(display-mode: standalone)').matches;
+        if (isStandalone || !notiSettings.a2hsReminder || a2hsDismissedThisSession) return;
+        setTimeout(() => {
+          if (!state.user || a2hsDismissedThisSession) return;
+          document.getElementById('a2hs-reminder-banner').classList.remove('hidden');
+          if (window.lucide) lucide.createIcons();
+        }, 1600);
+      }
+
+      document.getElementById('dismiss-a2hs-banner').addEventListener('click', () => {
+        a2hsDismissedThisSession = true;
+        document.getElementById('a2hs-reminder-banner').classList.add('hidden');
+      });
+
+      document.getElementById('a2hs-banner-later').addEventListener('click', () => {
+        a2hsDismissedThisSession = true;
+        document.getElementById('a2hs-reminder-banner').classList.add('hidden');
+        pushNotification('Peringatan Add Home Screen', 'Anda boleh pasang Artz Scanner ke skrin utama Fon/PC bila-bila masa melalui butang Add Home Screen.');
+      });
+
+      document.getElementById('a2hs-banner-install').addEventListener('click', () => {
+        document.getElementById('a2hs-reminder-banner').classList.add('hidden');
+        if (deferredInstallPrompt) {
+          deferredInstallPrompt.prompt();
+          deferredInstallPrompt.userChoice.then(choice => {
+            if (choice && choice.outcome === 'accepted') {
+              showToast('Artz Scanner berjaya dipasang ke skrin utama!');
+            }
+            deferredInstallPrompt = null;
+          });
+        } else {
+          installModal.classList.remove('hidden');
+        }
+      });
+      document.getElementById('noti-toggle-daily').addEventListener('change', e => {
+        notiSettings.dailyReminder = e.target.checked;
+        saveNotiData();
+      });
+      document.getElementById('noti-daily-time').addEventListener('change', e => {
+        notiSettings.dailyTime = e.target.value;
+        saveNotiData();
+        showToast(`Peringatan harian ditetapkan pada ${notiSettings.dailyTime}.`, 'info');
+      });
+      document.getElementById('test-noti-btn').addEventListener('click', () => {
+        pushNotification('Artz Scanner', 'Peringatan: Jangan lupa imbas dan simpan resit hari ini!');
+      });
+      document.getElementById('clear-noti-btn').addEventListener('click', () => {
+        notiLog.forEach(n => { n.unread = false; });
+        saveNotiData();
+        renderNotiLog();
+      });
+
+      function checkDailyReminder() {
+        if (!notiSettings.dailyReminder || !notiSettings.dailyTime) return;
+        const now = new Date();
+        const curHHMM = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+        const todayKey = `${now.getFullYear()}-${now.getMonth() + 1}-${now.getDate()}`;
+        if (curHHMM === notiSettings.dailyTime && lastDailyNotiDate !== todayKey) {
+          lastDailyNotiDate = todayKey;
+          pushNotification('Peringatan Harian Artz Scanner', 'Masa untuk imbas & rekod resit perbelanjaan hari ini.');
+        }
+      }
+
+      // === DUAL SCANNER MODE: SCAN BIASA (KAMERA) vs AI ENHANCE ===
+      let activeScanMode = 'ai';
+      let cameraStream = null;
+      let normalCapturedDataUrl = '';
+
+      function stopLiveCamera() {
+        if (cameraStream) {
+          cameraStream.getTracks().forEach(t => t.stop());
+          cameraStream = null;
+        }
+        const vid = document.getElementById('camera-video');
+        vid.srcObject = null;
+        vid.classList.add('hidden');
+        document.getElementById('snap-photo-btn').classList.add('hidden');
+        document.getElementById('stop-camera-btn').classList.add('hidden');
+        document.getElementById('start-camera-btn').classList.remove('hidden');
+        if (!normalCapturedDataUrl) {
+          document.getElementById('camera-idle-msg').classList.remove('hidden');
+        }
+      }
+
+      function setScanMode(mode) {
+        activeScanMode = mode;
+        const camPanel = document.getElementById('normal-camera-panel');
+        const aiPanel = document.getElementById('ai-enhancer-panel');
+        const camBtn = document.getElementById('mode-camera-btn');
+        const aiBtn = document.getElementById('mode-ai-btn');
+
+        if (mode === 'camera') {
+          camPanel.classList.remove('hidden');
+          aiPanel.classList.add('hidden');
+          camBtn.classList.add('bg-white', 'text-emerald-700', 'shadow-sm');
+          camBtn.classList.remove('text-slate-600');
+          aiBtn.classList.remove('bg-white', 'text-emerald-700', 'shadow-sm');
+          aiBtn.classList.add('text-slate-600');
+          document.getElementById('f-ai-enhanced').checked = false;
+          document.getElementById('ai-status-pill').textContent = 'Mod Scan Biasa';
+          document.getElementById('ai-status-pill').className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700';
+        } else {
+          stopLiveCamera();
+          camPanel.classList.add('hidden');
+          aiPanel.classList.remove('hidden');
+          aiBtn.classList.add('bg-white', 'text-emerald-700', 'shadow-sm');
+          aiBtn.classList.remove('text-slate-600');
+          camBtn.classList.remove('bg-white', 'text-emerald-700', 'shadow-sm');
+          camBtn.classList.add('text-slate-600');
+        }
+      }
+
+      document.getElementById('mode-camera-btn').addEventListener('click', () => setScanMode('camera'));
+      document.getElementById('mode-ai-btn').addEventListener('click', () => setScanMode('ai'));
+
+      function handleNormalImageCanvas(canvasEl) {
+        originalImageBitmap = canvasEl;
+        normalCapturedDataUrl = canvasEl.toDataURL('image/jpeg', 0.85);
+        const prev = document.getElementById('normal-captured-preview');
+        prev.src = normalCapturedDataUrl;
+        prev.classList.remove('hidden');
+        document.getElementById('camera-idle-msg').classList.add('hidden');
+        document.getElementById('normal-after-capture').classList.remove('hidden');
+
+        // Keep enhanced canvas synced without filters so saving works seamlessly
+        const origC = document.getElementById('original-canvas');
+        const enhC = document.getElementById('enhanced-canvas');
+        origC.width = canvasEl.width; origC.height = canvasEl.height;
+        enhC.width = canvasEl.width; enhC.height = canvasEl.height;
+        origC.getContext('2d').drawImage(canvasEl, 0, 0);
+        enhC.getContext('2d').drawImage(canvasEl, 0, 0);
+
+        // Auto-stamp current date & time
+        const now = new Date();
+        document.getElementById('f-date').value = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+        document.getElementById('f-time').value = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+        updateFormDatePreview();
+        document.getElementById('f-ai-enhanced').checked = false;
+        document.getElementById('ai-status-pill').textContent = 'Gambar Kamera Sedia';
+        document.getElementById('ai-status-pill').className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200';
+      }
+
+      document.getElementById('start-camera-btn').addEventListener('click', () => {
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          showToast('Kamera langsung tidak disokong di sini. Sila guna butang "Kamera Fon / Galeri".', 'info');
+          return;
+        }
+        navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' } }, audio: false })
+          .then(stream => {
+            cameraStream = stream;
+            const vid = document.getElementById('camera-video');
+            vid.srcObject = stream;
+            vid.classList.remove('hidden');
+            document.getElementById('normal-captured-preview').classList.add('hidden');
+            document.getElementById('camera-idle-msg').classList.add('hidden');
+            document.getElementById('start-camera-btn').classList.add('hidden');
+            document.getElementById('snap-photo-btn').classList.remove('hidden');
+            document.getElementById('stop-camera-btn').classList.remove('hidden');
+          })
+          .catch(() => {
+            showToast('Akses kamera langsung disekat. Gunakan butang "Kamera Fon / Galeri" untuk tangkap gambar.', 'info');
+          });
+      });
+
+      document.getElementById('snap-photo-btn').addEventListener('click', () => {
+        const vid = document.getElementById('camera-video');
+        if (!vid.videoWidth) return;
+        const maxW = 720;
+        const scale = vid.videoWidth > maxW ? maxW / vid.videoWidth : 1;
+        const c = document.createElement('canvas');
+        c.width = Math.round(vid.videoWidth * scale);
+        c.height = Math.round(vid.videoHeight * scale);
+        c.getContext('2d').drawImage(vid, 0, 0, c.width, c.height);
+        stopLiveCamera();
+        handleNormalImageCanvas(c);
+        showToast('Gambar resit berjaya ditangkap!');
+      });
+
+      document.getElementById('stop-camera-btn').addEventListener('click', stopLiveCamera);
+
+      document.getElementById('normal-camera-input').addEventListener('change', e => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        activeDemoMeta = null;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          const img = new Image();
+          img.onload = () => {
+            const maxW = 720;
+            const scale = img.width > maxW ? maxW / img.width : 1;
+            const c = document.createElement('canvas');
+            c.width = Math.round(img.width * scale);
+            c.height = Math.round(img.height * scale);
+            c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+            stopLiveCamera();
+            handleNormalImageCanvas(c);
+            showToast('Gambar resit dari kamera dimuatkan!');
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+
+      document.getElementById('send-to-ai-btn').addEventListener('click', () => {
+        if (!originalImageBitmap) return;
+        setScanMode('ai');
+        document.getElementById('upload-placeholder').classList.add('hidden');
+        document.getElementById('compare-wrapper').classList.remove('hidden');
+        document.getElementById('ctrl-ink').value = 82;
+        document.getElementById('ctrl-contrast').value = 68;
+        document.getElementById('ctrl-whiten').value = 78;
+        document.getElementById('ctrl-sharp').value = 65;
+        applyEnhancement();
+        document.getElementById('f-ai-enhanced').checked = true;
+        showToast('Gambar dipindahkan ke AI Enhance untuk pulihkan teks pudar!');
+      });
+
+      // === NEW CONTROLS: CUSTOM FOLDER, CUSTOM BANK, FLOW TOGGLE, REPORT PERIOD & VISIBILITY ===
+      document.getElementById('sidebar-install-pwa').addEventListener('click', () => {
+        toggleDrawer(false);
+        installModal.classList.remove('hidden');
+      });
+
+      document.querySelectorAll('.flow-choice-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const val = btn.dataset.flow;
+          document.getElementById('f-flow').value = val;
+          const outBtn = document.getElementById('flow-out-btn');
+          const inBtn = document.getElementById('flow-in-btn');
+          if (val === 'out') {
+            outBtn.className = 'flow-choice-btn flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl text-xs font-bold border-2 border-rose-500 bg-rose-50 text-rose-700 transition';
+            inBtn.className = 'flow-choice-btn flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl text-xs font-bold border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 transition';
+          } else {
+            inBtn.className = 'flow-choice-btn flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl text-xs font-bold border-2 border-emerald-500 bg-emerald-50 text-emerald-700 transition';
+            outBtn.className = 'flow-choice-btn flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl text-xs font-bold border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 transition';
+          }
+        });
+      });
+
+      // Inline Custom Folder
+      document.getElementById('inline-add-folder-toggle').addEventListener('click', () => {
+        const box = document.getElementById('inline-folder-box');
+        box.classList.toggle('hidden');
+        if (!box.classList.contains('hidden')) document.getElementById('inline-folder-input').focus();
+      });
+      document.getElementById('inline-folder-save').addEventListener('click', () => {
+        const inp = document.getElementById('inline-folder-input');
+        const name = inp.value.trim();
+        if (!name) return;
+        const colors = ['emerald', 'blue', 'amber', 'violet', 'rose'];
+        const newF = { id: 'f-' + Date.now(), name, color: colors[state.folders.length % colors.length] };
+        state.folders.push(newF);
+        saveState();
+        renderFolders();
+        document.getElementById('f-folder').value = newF.id;
+        inp.value = '';
+        document.getElementById('inline-folder-box').classList.add('hidden');
+        showToast(`Folder custom "${name}" ditambah & dipilih!`);
+      });
+
+      // Inline Custom Bank
+      document.getElementById('inline-add-bank-toggle').addEventListener('click', () => {
+        const box = document.getElementById('inline-bank-box');
+        box.classList.toggle('hidden');
+        if (!box.classList.contains('hidden')) document.getElementById('inline-bank-input').focus();
+      });
+      document.getElementById('inline-bank-save').addEventListener('click', () => {
+        const inp = document.getElementById('inline-bank-input');
+        const name = inp.value.trim();
+        if (!name) return;
+        if (!state.banks.includes(name)) {
+          state.banks.push(name);
+          saveState();
+          renderBankSelects();
+        }
+        document.getElementById('f-bank').value = name;
+        inp.value = '';
+        document.getElementById('inline-bank-box').classList.add('hidden');
+        showToast(`Bank/kaedah "${name}" ditambah & dipilih!`);
+      });
+
+      // Filter flow & bank
+      document.getElementById('filter-flow').addEventListener('change', e => {
+        state.filters.flow = e.target.value;
+        renderReceipts();
+      });
+      document.getElementById('filter-bank').addEventListener('change', e => {
+        state.filters.bank = e.target.value;
+        renderReceipts();
+      });
+
+      // Report period switcher (Mingguan / Bulanan / Tahunan)
+      document.querySelectorAll('.report-period-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.reportPeriod = btn.dataset.reportPeriod;
+          document.querySelectorAll('.report-period-btn').forEach(b => {
+            const active = b.dataset.reportPeriod === state.reportPeriod;
+            b.className = `report-period-btn px-3 py-1.5 rounded-lg text-xs font-bold transition ${
+              active ? 'bg-emerald-600 text-white shadow-sm' : 'text-slate-600 hover:text-slate-900'
+            }`;
+          });
+          runProgressAnimation('Menjana laporan ' + btn.textContent + '...', 450, () => {
+            renderCharts();
+          });
+        });
+      });
+
+      // Report section visibility toggles
+      [
+        ['show-sec-summary', 'rep-sec-summary'],
+        ['show-sec-trend', 'rep-sec-trend'],
+        ['show-sec-bank', 'rep-sec-bank'],
+        ['show-sec-folder', 'rep-sec-folder']
+      ].forEach(([chkId, secId]) => {
+        document.getElementById(chkId).addEventListener('change', e => {
+          document.getElementById(secId).classList.toggle('hidden', !e.target.checked);
+        });
+      });
+
+      // === INIT ===
+      loadState();
+      loadNotiData();
+      document.getElementById('noti-toggle-a2hs').checked = notiSettings.a2hsReminder !== false;
+      document.getElementById('noti-toggle-save').checked = notiSettings.saveAlerts;
+      document.getElementById('noti-toggle-daily').checked = notiSettings.dailyReminder;
+      document.getElementById('noti-daily-time').value = notiSettings.dailyTime || '20:00';
+      renderNotiLog();
+      setInterval(checkDailyReminder, 30000);
+      document.getElementById('f-date').value = '2026-12-30';
+      document.getElementById('f-time').value = '09:33';
+      updateFormDatePreview();
+      setInterval(updateLiveClock, 30000);
+
+      if (state.user) {
+        enterApp();
+      } else {
+        if (window.lucide) lucide.createIcons();
+      }
+    })();
+  </script>
+</body>
+</html>
