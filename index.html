@@ -285,78 +285,8 @@
   <!-- Toast Container -->
   <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full px-4 sm:px-0 pointer-events-none"></div>
 
-  <!-- LOGIN VIEW -->
-  <section id="login-view" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-slate-50 via-emerald-50/40 to-blue-50/50">
-    <div class="w-full max-w-md bg-white rounded-2xl shadow-xl shadow-slate-200/70 border border-slate-200/80 overflow-hidden">
-      <div class="p-7 sm:p-8">
-        <div class="flex items-center gap-3 mb-6">
-          <div class="w-11 h-11 rounded-xl bg-emerald-600 text-white flex items-center justify-center shadow-md shadow-emerald-600/25">
-            <i data-lucide="receipt" class="w-6 h-6"></i>
-          </div>
-          <div>
-            <h1 class="text-xl font-extrabold tracking-tight text-slate-900">Artz Scanner</h1>
-            <p class="text-xs font-medium text-slate-500">Penjejak Resit Pintar &amp; Segerak Google</p>
-          </div>
-        </div>
-
-        <h2 class="text-2xl font-bold text-slate-900 mb-1.5">Log Masuk Akaun Gmail</h2>
-        <p class="text-sm text-slate-500 mb-6">Hubungkan akaun Gmail anda untuk susun folder resit, imbas resit pudar dengan AI, dan simpan ke Excel atau Google Sheets.</p>
-
-        <form id="login-form" class="space-y-4">
-          <div>
-            <label for="login-email" class="block text-xs font-semibold text-slate-700 uppercase tracking-wide mb-1.5">Alamat Gmail</label>
-            <div class="relative">
-              <i data-lucide="mail" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-              <input id="login-email" type="email" required value="firdaus.resit@gmail.com" placeholder="namaanda@gmail.com"
-                class="w-full pl-10 pr-4 py-2.5 text-sm rounded-xl border border-slate-300 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none transition" />
-            </div>
-          </div>
-
-          <div>
-            <label for="login-name" class="block text-xs font-semibold text-slate-700 uppercase tracking-wide mb-1.5">Nama Paparan</label>
-            <div class="relative">
-              <i data-lucide="user" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-              <input id="login-name" type="text" required value="Firdaus" placeholder="Nama anda"
-                class="w-full pl-10 pr-4 py-2.5 text-sm rounded-xl border border-slate-300 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none transition" />
-            </div>
-          </div>
-
-          <button type="submit"
-            class="w-full flex items-center justify-center gap-2.5 bg-slate-900 hover:bg-slate-800 text-white font-semibold py-3 px-4 rounded-xl shadow-sm transition active:scale-[0.99]">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" aria-hidden="true">
-              <path fill="#4285F4" d="M23.745 12.27c0-.79-.07-1.54-.19-2.27h-11.3v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
-              <path fill="#34A853" d="M12.255 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96h-3.98v3.09C3.515 21.3 7.565 24 12.255 24z"/>
-              <path fill="#FBBC05" d="M5.525 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62h-3.98a11.86 11.86 0 000 10.76l3.98-3.09z"/>
-              <path fill="#EA4335" d="M12.255 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C18.205 1.19 15.495 0 12.255 0c-4.69 0-8.74 2.7-10.71 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
-            </svg>
-            <span>Teruskan dengan Google</span>
-          </button>
-        </form>
-
-        <div class="mt-6 pt-5 border-t border-slate-100 grid grid-cols-3 gap-2 text-center">
-          <div class="p-2 rounded-lg bg-slate-50">
-            <i data-lucide="folder-plus" class="w-4 h-4 text-emerald-600 mx-auto mb-1"></i>
-            <p class="text-[11px] font-medium text-slate-600">Folder Resit</p>
-          </div>
-          <div class="p-2 rounded-lg bg-slate-50">
-            <i data-lucide="sparkles" class="w-4 h-4 text-blue-600 mx-auto mb-1"></i>
-            <p class="text-[11px] font-medium text-slate-600">AI Enhance Pudar</p>
-          </div>
-          <div class="p-2 rounded-lg bg-slate-50">
-            <i data-lucide="file-spreadsheet" class="w-4 h-4 text-emerald-600 mx-auto mb-1"></i>
-            <p class="text-[11px] font-medium text-slate-600">Excel &amp; Sheet</p>
-          </div>
-        </div>
-      </div>
-      <div class="bg-slate-50 px-7 py-3.5 border-t border-slate-200/70 text-[11px] text-slate-500 flex items-center gap-2">
-        <i data-lucide="shield-check" class="w-4 h-4 text-emerald-600 shrink-0"></i>
-        <span>Mod ruang kerja setempat: data disimpan dalam pelayar anda dan sedia dieksport ke Excel &amp; Google Sheets.</span>
-      </div>
-    </div>
-  </section>
-
   <!-- MAIN APP SHELL -->
-  <div id="app-view" class="hidden min-h-screen flex flex-col">
+  <div id="app-view" class="min-h-screen flex flex-col">
     <!-- Top Header -->
     <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
       <div class="max-w-7xl mx-auto px-2.5 sm:px-5 h-16 flex items-center justify-between gap-2">
@@ -405,28 +335,6 @@
             <span class="hidden sm:inline">Imbas Resit AI</span>
             <span class="sm:hidden">Imbas</span>
           </button>
-
-          <div class="relative">
-            <button id="account-btn" type="button"
-              class="flex items-center gap-2 pl-1.5 pr-2.5 py-1 rounded-full border border-slate-200 hover:bg-slate-50 transition">
-              <div id="user-avatar" class="w-7 h-7 rounded-full bg-slate-900 text-white text-xs font-bold flex items-center justify-center">F</div>
-              <span id="user-email-short" class="hidden sm:inline text-xs font-medium text-slate-700 max-w-[140px] truncate">firdaus.resit@gmail.com</span>
-              <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-400"></i>
-            </button>
-            <div id="account-dropdown" class="hidden absolute right-0 mt-2 w-64 bg-white rounded-xl shadow-lg border border-slate-200 p-3 z-40">
-              <p id="dropdown-name" class="text-sm font-bold text-slate-900">Firdaus</p>
-              <p id="dropdown-email" class="text-xs text-slate-500 truncate mb-2.5">firdaus.resit@gmail.com</p>
-              <div class="text-[11px] bg-slate-50 rounded-lg p-2 border border-slate-100 mb-2.5">
-                <p class="text-slate-500">Status Segerak Terakhir:</p>
-                <p id="last-sync-text" class="font-semibold text-emerald-700 mt-0.5">Baru disegerak</p>
-              </div>
-              <button id="logout-btn" type="button"
-                class="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold text-rose-600 hover:bg-rose-50 transition">
-                <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
-                <span>Tukar Akaun / Log Keluar</span>
-              </button>
-            </div>
-          </div>
         </div>
       </div>
     </header>
@@ -969,7 +877,7 @@
                   <i data-lucide="file-spreadsheet" class="w-5 h-5 text-emerald-600"></i>
                   <span>Paparan Jadual Excel &amp; Google Sheets</span>
                 </h2>
-                <p class="text-xs text-slate-500 mt-0.5">Akaun: <span id="sheet-account-email" class="font-semibold text-slate-700"></span> • Folder: <span id="sheet-folder-name" class="font-semibold text-emerald-700">Semua Resit</span></p>
+                <p class="text-xs text-slate-500 mt-0.5">Folder: <span id="sheet-folder-name" class="font-semibold text-emerald-700">Semua Resit</span></p>
               </div>
               <div class="flex flex-wrap gap-2">
                 <button id="sheet-copy-btn" type="button"
@@ -1379,14 +1287,12 @@
       ];
 
       let state = {
-        user: null,
         folders: DEFAULT_FOLDERS.slice(),
         banks: DEFAULT_BANKS.slice(),
         receipts: DEFAULT_RECEIPTS.slice(),
         activeFolderId: 'all',
         activeTab: 'receipts',
         reportPeriod: 'monthly',
-        lastSync: '30 Dis 2026, 09:54',
         filters: { search: '', year: 'all', month: 'all', day: 'all', flow: 'all', bank: 'all' }
       };
 
@@ -1403,11 +1309,9 @@
           if (raw) {
             const parsed = JSON.parse(raw);
             if (parsed && Array.isArray(parsed.folders) && Array.isArray(parsed.receipts)) {
-              state.user = parsed.user || null;
               state.folders = parsed.folders.length ? parsed.folders : DEFAULT_FOLDERS.slice();
               state.banks = Array.isArray(parsed.banks) && parsed.banks.length ? parsed.banks : DEFAULT_BANKS.slice();
               state.receipts = parsed.receipts.map(r => Object.assign({ bank: 'Maybank', flow: 'out' }, r));
-              state.lastSync = parsed.lastSync || state.lastSync;
             }
           }
         } catch (e) {
@@ -1418,11 +1322,9 @@
       function saveState() {
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify({
-            user: state.user,
             folders: state.folders,
             banks: state.banks,
-            receipts: state.receipts,
-            lastSync: state.lastSync
+            receipts: state.receipts
           }));
         } catch (e) {
           // Ignore quota/storage errors
@@ -1718,7 +1620,6 @@
       }
 
       function renderSheetPreview(rows, total, folderName) {
-        document.getElementById('sheet-account-email').textContent = state.user ? state.user.email : '';
         document.getElementById('sheet-folder-name').textContent = folderName;
         document.getElementById('sheet-grand-total').textContent = formatRM(total);
 
@@ -2344,16 +2245,6 @@
       }
 
       function enterApp() {
-        document.getElementById('login-view').classList.add('hidden');
-        document.getElementById('app-view').classList.remove('hidden');
-
-        const initial = (state.user.name || 'U').trim().charAt(0).toUpperCase();
-        document.getElementById('user-avatar').textContent = initial;
-        document.getElementById('user-email-short').textContent = state.user.email;
-        document.getElementById('dropdown-name').textContent = state.user.name;
-        document.getElementById('dropdown-email').textContent = state.user.email;
-        document.getElementById('last-sync-text').textContent = state.lastSync;
-
         populateFilterDropdowns();
         renderBankSelects();
         renderFolders();
@@ -2364,40 +2255,6 @@
       }
 
       // === EVENT LISTENERS ===
-      document.getElementById('login-form').addEventListener('submit', e => {
-        e.preventDefault();
-        const email = document.getElementById('login-email').value.trim();
-        const name = document.getElementById('login-name').value.trim();
-        if (!email) return;
-        state.user = { email, name: name || email.split('@')[0] };
-        const now = new Date();
-        state.lastSync = `${now.getDate()} ${BULAN_MY[now.getMonth()].slice(0, 3)} ${now.getFullYear()}, ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
-        saveState();
-        enterApp();
-        showToast(`Berjaya log masuk sebagai ${email}`);
-      });
-
-      document.getElementById('account-btn').addEventListener('click', () => {
-        document.getElementById('account-dropdown').classList.toggle('hidden');
-      });
-
-      document.addEventListener('click', e => {
-        const dd = document.getElementById('account-dropdown');
-        const btn = document.getElementById('account-btn');
-        if (dd && !dd.classList.contains('hidden') && !dd.contains(e.target) && !btn.contains(e.target)) {
-          dd.classList.add('hidden');
-        }
-      });
-
-      document.getElementById('logout-btn').addEventListener('click', () => {
-        state.user = null;
-        saveState();
-        document.getElementById('account-dropdown').classList.add('hidden');
-        document.getElementById('app-view').classList.add('hidden');
-        document.getElementById('login-view').classList.remove('hidden');
-        showToast('Anda telah log keluar.', 'info');
-      });
-
       // Mobile drawer
       function toggleDrawer(open) {
         document.getElementById('sidebar').classList.toggle('-translate-x-full', !open);
@@ -2454,11 +2311,7 @@
         runProgressAnimation('Menyegerak data ke Google Sheet...', 850, () => {
           icon.classList.remove('animate-spin');
           lbl.textContent = 'Segerak Sheet';
-          const now = new Date();
-          state.lastSync = `${now.getDate()} ${BULAN_MY[now.getMonth()].slice(0, 3)} ${now.getFullYear()}, ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
-          document.getElementById('last-sync-text').textContent = state.lastSync;
-          saveState();
-          showToast(`Data disegerakkan untuk ${state.user ? state.user.email : 'akaun anda'}.`);
+          showToast('Data dikemas kini.');
         });
       });
 
@@ -3018,7 +2871,7 @@
         const isStandalone = window.matchMedia && window.matchMedia('(display-mode: standalone)').matches;
         if (isStandalone || !notiSettings.a2hsReminder || a2hsDismissedThisSession) return;
         setTimeout(() => {
-          if (!state.user || a2hsDismissedThisSession) return;
+          if (a2hsDismissedThisSession) return;
           document.getElementById('a2hs-reminder-banner').classList.remove('hidden');
           if (window.lucide) lucide.createIcons();
         }, 1600);
@@ -3351,11 +3204,7 @@
       updateFormDatePreview();
       setInterval(updateLiveClock, 30000);
 
-      if (state.user) {
-        enterApp();
-      } else {
-        if (window.lucide) lucide.createIcons();
-      }
+      enterApp();
     })();
   </script>
 </body>
