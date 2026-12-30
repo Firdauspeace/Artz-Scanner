@@ -685,11 +685,18 @@
                     class="hidden px-3 py-2.5 rounded-xl text-xs font-semibold bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 transition">
                     Tutup Kamera
                   </button>
+                  <div class="w-full flex gap-2">
                   <label class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-900 hover:bg-slate-800 text-white cursor-pointer transition">
+                    <i data-lucide="images" class="w-4 h-4"></i>
+                    <span>Galeri</span>
+                    <input id="normal-gallery-input" type="file" accept="image/*" class="hidden" />
+                  </label>
+                  <label class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 cursor-pointer transition">
                     <i data-lucide="smartphone" class="w-4 h-4"></i>
-                    <span>Kamera Fon / Galeri</span>
+                    <span>Kamera Fon</span>
                     <input id="normal-camera-input" type="file" accept="image/*" capture="environment" class="hidden" />
                   </label>
+                  </div>
                 </div>
 
                 <div id="normal-after-capture" class="hidden flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl bg-emerald-50 border border-emerald-200">
@@ -712,11 +719,18 @@
                   </h2>
                   <p class="text-xs text-slate-500 mt-0.5">Muat naik gambar resit atau uji dengan sampel resit pudar untuk tingkatkan kejelasan teks.</p>
                 </div>
+                <div class="flex gap-2">
                 <label class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-900 hover:bg-slate-800 text-white cursor-pointer transition">
+                  <i data-lucide="images" class="w-3.5 h-3.5"></i>
+                  <span>Galeri</span>
+                  <input id="receipt-gallery-input" type="file" accept="image/*" class="hidden" />
+                </label>
+                <label class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 cursor-pointer transition">
                   <i data-lucide="camera" class="w-3.5 h-3.5"></i>
-                  <span>Muat Naik / Kamera</span>
+                  <span>Kamera</span>
                   <input id="receipt-file-input" type="file" accept="image/*" capture="environment" class="hidden" />
                 </label>
+                </div>
               </div>
 
               <!-- Quick Demo Faded Receipts -->
@@ -2616,7 +2630,7 @@
         });
       });
 
-      document.getElementById('receipt-file-input').addEventListener('change', e => {
+      function onAiImageFile(e) {
         const file = e.target.files && e.target.files[0];
         if (!file) return;
         activeDemoMeta = null;
@@ -2637,10 +2651,13 @@
             loadSourceCanvas(c);
             showToast('Gambar resit berjaya dimuat naik!');
           };
+          img.onerror = () => showToast('Gambar ini tidak dapat dibuka. Cuba gambar JPG atau PNG.', 'error');
           img.src = ev.target.result;
         };
         reader.readAsDataURL(file);
-      });
+        e.target.value = ''; // so the same photo can be chosen again
+      }
+      ['receipt-gallery-input', 'receipt-file-input'].forEach(id => document.getElementById(id).addEventListener('change', onAiImageFile));
 
       document.getElementById('compare-range').addEventListener('input', e => {
         const v = e.target.value;
@@ -3142,7 +3159,7 @@
 
       document.getElementById('start-camera-btn').addEventListener('click', () => {
         if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-          showToast('Kamera langsung tidak disokong di sini. Sila guna butang "Kamera Fon / Galeri".', 'info');
+          showToast('Kamera langsung tidak disokong di sini. Sila guna butang "Kamera Fon" atau "Galeri".', 'info');
           return;
         }
         navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' } }, audio: false })
@@ -3158,7 +3175,7 @@
             document.getElementById('stop-camera-btn').classList.remove('hidden');
           })
           .catch(() => {
-            showToast('Akses kamera langsung disekat. Gunakan butang "Kamera Fon / Galeri" untuk tangkap gambar.', 'info');
+            showToast('Akses kamera langsung disekat. Gunakan butang "Kamera Fon" atau "Galeri".', 'info');
           });
       });
 
@@ -3178,7 +3195,7 @@
 
       document.getElementById('stop-camera-btn').addEventListener('click', stopLiveCamera);
 
-      document.getElementById('normal-camera-input').addEventListener('change', e => {
+      function onNormalImageFile(e) {
         const file = e.target.files && e.target.files[0];
         if (!file) return;
         activeDemoMeta = null;
@@ -3194,12 +3211,15 @@
             c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
             stopLiveCamera();
             handleNormalImageCanvas(c);
-            showToast('Gambar resit dari kamera dimuatkan!');
+            showToast('Gambar resit dimuatkan!');
           };
+          img.onerror = () => showToast('Gambar ini tidak dapat dibuka. Cuba gambar JPG atau PNG.', 'error');
           img.src = ev.target.result;
         };
         reader.readAsDataURL(file);
-      });
+        e.target.value = ''; // so the same photo can be chosen again
+      }
+      ['normal-gallery-input', 'normal-camera-input'].forEach(id => document.getElementById(id).addEventListener('change', onNormalImageFile));
 
       document.getElementById('send-to-ai-btn').addEventListener('click', () => {
         if (!originalImageBitmap) return;
